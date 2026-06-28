@@ -24,7 +24,7 @@ export const SITE = {
   qrUrl:
     "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/vs91kvt8_QRCode%20%281%29.png",
   heroBannerUrl:
-    "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/q0ruqr7b_bcd403ad-01d4-4c2b-8327-820810b94887.png",
+    "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/qp5r1z52_47c111a6-58cb-4efb-bb05-cee0d121ea61.png",
 };
 
 // User's branded marketing posters (kept for accents)
