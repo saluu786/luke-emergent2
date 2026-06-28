@@ -3,14 +3,14 @@ import { ArrowRight, Check } from "lucide-react";
 import { SERVICES } from "../site.config";
 
 const EXTRA_SERVICES = [
-  "Carpet Tile Installation",
-  "Safety Flooring Installation",
-  "Subfloor Repairs & Levelling",
-  "Damp Proof Membranes (DPM)",
-  "Uplift & Disposal",
   "Insurance Work",
-  "Landlord Refurbishments",
   "New Build Flooring",
+  "Property Refurbishments",
+  "Expert Flooring Advice",
+  "Underlay Supply & Fitting",
+  "Repairs & Patching",
+  "Same-Day Quote Visits",
+  "All Work Guaranteed",
 ];
 
 export default function Services() {
