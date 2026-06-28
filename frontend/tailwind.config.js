@@ -12,7 +12,19 @@ module.exports = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
+      fontFamily: {
+        display: ['"Cabinet Grotesk"', '"Satoshi"', '"Figtree"', 'sans-serif'],
+        body: ['"Figtree"', '"Satoshi"', 'sans-serif'],
+      },
       colors: {
+        moffat: {
+          navy: '#0f265c',
+          navyDeep: '#0a193d',
+          red: '#e51c24',
+          redDeep: '#b9131a',
+          whatsapp: '#25d366',
+          cream: '#faf7f2',
+        },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
