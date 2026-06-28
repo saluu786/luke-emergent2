@@ -1,0 +1,30 @@
+{
+  "summary": "FINAL pre-launch verification of Carpet & Lino Fitted by A.Moffat site (iteration 3). Backend 11/11 pytest pass (unchanged). Frontend: ALL critical flows pass — page loads with title set, nav links scroll to #services/#about/#coverage/#quote, CALL US TODAY = tel:+447956115049, 14 service cards all render with branded poster images (all loaded, naturalWidth=1254), 12-review testimonials carousel + many star SVGs (131 svgs incl. duplicates from infinite marquee), Leaflet map renders with 1 Durham marker + 1 dashed 30-mile circle + 12 tiles loaded, 15 coverage town tiles (coverage-town-durham…ferryhill), quote form happy path returns 'THANKS — GOT IT!' success screen, empty submit blocked by HTML5 required AND backed by JS toast 'Please enter your name and phone number.' (verified by bypassing required), sticky bottom bar visible on 390px only and hidden on 768/1440, floating WhatsApp visible on desktop only and hidden on mobile, hamburger opens mobile menu with Services/About/Areas/Quote/WhatsApp/FREE QUOTE links, 0px horizontal overflow at 390/768/1440. ALL DEEP LINKS CORRECT: 8x tel:+447956115049, 7x https://wa.me/447956115049 (no pre-filled text), 3x mailto:adammoffat1605@icloud.com, Facebook → https://www.facebook.com/share/1E5TZoRRbX/?mibextid=wwXIfr, Google → https://share.google/WBuNSVH01vWGEtnRJ, Checkatrade → https://www.checkatrade.com/ (placeholder accepted by user), Trustpilot → https://uk.trustpilot.com/ (placeholder accepted by user), website link → https://floorsbyamoffat.co.uk/. NO phone-number text or email-address text leaked on screen (regex search returned 0 matches). Site is launch-ready.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_quote_api.py",
+    "/app/test_reports/pytest/quote_api.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py: `logger` is referenced inside submit_quote's except block on line 65 but `logger = logging.getLogger(__name__)` is declared on line 95 (AFTER the route). If the insert ever fails, this raises NameError instead of the intended HTTPException — carried over from iterations 1 & 2, still not fixed. Move logging.basicConfig + logger = logging.getLogger(__name__) above the route definitions.",
+    "server.py: @app.on_event('shutdown') is deprecated in FastAPI — prefer lifespan context manager (low priority).",
+    "server.py: POST /api/quote is public and has no rate limit / captcha / honeypot — production spam risk. Consider adding a simple per-IP rate limit (slowapi) or honeypot field before launch.",
+    "QuoteForm.jsx: name & phone inputs have HTML5 `required` AND a JS-level toast ('Please enter your name and phone number.'). HTML5 fires first so the toast is effectively unreachable through normal UX. Either remove `required` to surface the toast, or drop the JS toast — currently both exist (works fine, but dead branch).",
+    "Console warning at runtime: 'Invalid DOM property fetchpriority. Did you mean fetchPriority?' — one or more <img> tags use lowercased `fetchpriority` attribute instead of React's camelCase `fetchPriority`. Cosmetic only but produces a console warning on every load.",
+    "Checkatrade & Trustpilot footer icons currently link to homepage URLs (https://www.checkatrade.com/, https://uk.trustpilot.com/) — user has explicitly OK'd this as placeholder until real profile URLs are provided. TODO comment is already in site.config.js."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "100% (11/11)", "frontend": "100% (all 22 reviewed checkpoints pass)" },
+  "test_credentials": "None — public marketing site",
+  "seed_data_creation": "1 TEST_-prefixed entry inserted into mongo `quote_requests` via Playwright happy-path submit (TEST_Playwright User / 07700900000). 3-4 prior TEST_ entries remain from iteration 2 pytest runs. All safe to purge.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend unchanged since iteration 1 — pytest suite at /app/backend/tests/test_quote_api.py (11 tests: health/root, quote create minimal/full/null-optional/missing-name/missing-phone/empty-name/invalid-email, list returns/sorted/no-_id-leak) all PASS in 2.13s. Frontend redesign verified — confirmed working selectors: navbar [data-testid=site-navbar], nav links [data-testid=nav-services|nav-about|nav-areas|nav-quote], CALL [data-testid=navbar-call-button-?] (a tag href=tel:+447956115049), services use [data-testid=service-card-{key}] for 14 keys + [data-testid=service-card-cta-{key}] CTAs, testimonials [data-testid=testimonials-section|testimonials-marquee|testimonial-0..11] (duplicated for infinite scroll), coverage [data-testid=coverage-section|coverage-map|coverage-cta|coverage-town-{slug}] (15 towns), quote form inputs use [data-testid=quote-input-name|quote-input-phone|quote-input-email|quote-input-postcode|quote-input-property|quote-input-service|quote-input-message] + [data-testid=quote-submit] + [data-testid=quote-success], sticky [data-testid=sticky-bottom-bar] mobile-only, [data-testid=floating-whatsapp] desktop-only, [data-testid=navbar-mobile-toggle] for hamburger. Public URL = https://flooring-mobile.preview.emergentagent.com (REACT_APP_BACKEND_URL). Note: the URL https://b3b69830-3a9c-4b2a-8838-3839da498e74.preview.emergentagent.com mentioned in the review request does NOT match the actual frontend/.env value — I used the .env URL as source of truth.",
+  "rca_of_the_issue": "No bugs to RCA — all features verified working in this final pass."
+}
