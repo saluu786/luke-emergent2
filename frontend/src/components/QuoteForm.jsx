@@ -126,9 +126,9 @@ export default function QuoteForm() {
                 </span>
                 <div className="flex-1">
                   <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
-                    Call
+                    Give us a
                   </p>
-                  <p className="font-bold text-moffat-navy">{SITE.phone}</p>
+                  <p className="font-bold text-moffat-navy">Call us today</p>
                 </div>
                 <span className="text-xs font-bold text-moffat-navy group-hover:translate-x-1 transition-transform">
                   →

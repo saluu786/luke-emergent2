@@ -172,21 +172,21 @@ export default function WhyChooseUs() {
                 WhatsApp anytime.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+            <div className="flex flex-wrap items-stretch gap-3 w-full md:w-auto">
               <a
                 data-testid="why-quote-cta"
                 href="#quote"
-                className="inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold px-6 py-3.5 rounded-sm transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-sm md:text-base px-6 h-14 rounded-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
               >
-                Get free quote
+                GET FREE QUOTE
                 <ArrowRight size={16} strokeWidth={2.5} />
               </a>
               <a
                 data-testid="why-call-cta"
                 href={`tel:${SITE.phoneTel}`}
-                className="inline-flex items-center justify-center bg-white hover:bg-moffat-cream text-moffat-navy font-bold px-6 py-3.5 rounded-sm transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 bg-white hover:bg-moffat-cream text-moffat-navy font-bold text-sm md:text-base px-6 h-14 rounded-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
               >
-                Call {SITE.phone}
+                CALL US TODAY
               </a>
             </div>
           </div>

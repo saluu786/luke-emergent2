@@ -65,7 +65,7 @@ export default function Footer() {
                   className="flex items-center gap-3 text-white/90 hover:text-white"
                 >
                   <Phone size={16} className="text-moffat-red" strokeWidth={2.5} />
-                  <span className="font-semibold">{SITE.phone}</span>
+                  <span className="font-semibold">Call us today</span>
                 </a>
               </li>
               <li>

@@ -39,7 +39,7 @@ export default function Coverage() {
               className="mt-7 inline-flex items-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold px-6 py-3.5 rounded-sm transition-all hover:-translate-y-0.5"
             >
               <Phone size={16} strokeWidth={2.8} />
-              Call {SITE.phone}
+              CALL US TODAY
             </a>
           </div>
 
