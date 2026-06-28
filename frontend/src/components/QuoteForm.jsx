@@ -242,22 +242,14 @@ export default function QuoteForm() {
               href={SITE.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 bg-white border border-moffat-line hover:border-moffat-whatsapp rounded-sm p-3 transition-all hover:-translate-y-0.5 hover:shadow-md group"
+              aria-label="Chat on WhatsApp"
+              className="flex items-center justify-center bg-white border border-moffat-line hover:border-moffat-whatsapp rounded-sm p-3 transition-all hover:-translate-y-0.5 hover:shadow-md"
             >
               <img
                 src={SITE.whatsappButtonImg}
                 alt="Chat on WhatsApp"
-                className="h-11 w-auto rounded-full flex-shrink-0"
+                className="h-11 w-auto rounded-full"
               />
-              <div className="flex-1 min-w-0">
-                <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
-                  Message us on
-                </p>
-                <p className="font-bold text-moffat-navy">WhatsApp</p>
-              </div>
-              <span className="text-xs font-bold text-moffat-whatsapp group-hover:translate-x-1 transition-transform">
-                →
-              </span>
             </a>
 
             <a
