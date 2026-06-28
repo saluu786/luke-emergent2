@@ -18,7 +18,7 @@ export default function WhatsAppButton({
     "inline-flex items-center justify-center select-none transition-transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-moffat-whatsapp focus-visible:ring-offset-2";
 
   let sizing = "";
-  if (variant === "hero") sizing = "h-14 md:h-[60px]";
+  if (variant === "hero") sizing = "h-14";
   if (variant === "inline") sizing = "h-12";
   if (variant === "sm") sizing = "h-10";
   if (variant === "block") sizing = "w-full h-auto max-h-14";

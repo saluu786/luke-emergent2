@@ -35,12 +35,12 @@ export default function Hero() {
         </div>
 
         {/* CTA strip directly below banner */}
-        <div className="mt-5 md:mt-6 grid md:grid-cols-12 gap-4 items-center">
-          <div className="md:col-span-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div className="mt-5 md:mt-6 flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-4">
+          <div className="flex flex-wrap items-stretch gap-3">
             <a
               data-testid="hero-quote-cta"
               href="#quote"
-              className="group inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-base px-7 py-4 rounded-sm shadow-lg shadow-moffat-red/25 transition-all hover:-translate-y-0.5"
+              className="group inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-sm md:text-base px-6 h-14 rounded-sm shadow-lg shadow-moffat-red/25 transition-all hover:-translate-y-0.5 whitespace-nowrap"
             >
               GET MY FREE QUOTE
               <ArrowRight
@@ -53,13 +53,13 @@ export default function Hero() {
             <a
               data-testid="hero-call-link"
               href={`tel:${SITE.phoneTel}`}
-              className="inline-flex items-center justify-center gap-2 text-moffat-navy hover:text-moffat-red font-bold text-base px-4 py-4 border-2 border-moffat-navy/15 hover:border-moffat-navy rounded-sm transition-colors"
+              className="inline-flex items-center justify-center gap-2 bg-moffat-navy hover:bg-moffat-navyDeep text-white font-bold text-sm md:text-base px-6 h-14 rounded-sm shadow-lg transition-all hover:-translate-y-0.5 whitespace-nowrap"
             >
               <Phone size={16} strokeWidth={2.8} />
-              {SITE.phone}
+              CALL US TODAY
             </a>
           </div>
-          <div className="md:col-span-5 flex md:justify-end items-center gap-3">
+          <div className="flex items-center gap-3">
             <div className="flex items-center gap-0.5 text-yellow-500">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} size={18} fill="currentColor" strokeWidth={0} />
@@ -135,11 +135,11 @@ export default function Hero() {
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+              <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   data-testid="hero-quote-cta-secondary"
                   href="#quote"
-                  className="group inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-base px-7 py-4 rounded-sm shadow-lg shadow-moffat-red/25 transition-all hover:-translate-y-0.5"
+                  className="group inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-sm md:text-base px-6 h-14 rounded-sm shadow-lg shadow-moffat-red/25 transition-all hover:-translate-y-0.5 whitespace-nowrap"
                 >
                   GET MY FREE QUOTE
                   <ArrowRight
@@ -152,6 +152,14 @@ export default function Hero() {
                   variant="hero"
                   testId="hero-whatsapp-cta-secondary"
                 />
+                <a
+                  data-testid="hero-call-link-secondary"
+                  href={`tel:${SITE.phoneTel}`}
+                  className="inline-flex items-center justify-center gap-2 bg-moffat-navy hover:bg-moffat-navyDeep text-white font-bold text-sm md:text-base px-6 h-14 rounded-sm shadow-lg transition-all hover:-translate-y-0.5 whitespace-nowrap"
+                >
+                  <Phone size={16} strokeWidth={2.8} />
+                  CALL US TODAY
+                </a>
               </div>
             </div>
 

@@ -71,10 +71,10 @@ export default function Navbar() {
           <a
             data-testid="navbar-call-button"
             href={`tel:${SITE.phoneTel}`}
-            className="inline-flex items-center gap-2 text-moffat-navy font-bold text-sm"
+            className="inline-flex items-center gap-2 bg-moffat-navy hover:bg-moffat-navyDeep text-white font-bold text-sm px-5 py-2.5 rounded-sm shadow-sm transition-all hover:-translate-y-0.5"
           >
-            <Phone size={16} strokeWidth={2.8} />
-            {SITE.phone}
+            <Phone size={14} strokeWidth={2.8} />
+            CALL US TODAY
           </a>
           <a
             data-testid="navbar-quote-cta"
