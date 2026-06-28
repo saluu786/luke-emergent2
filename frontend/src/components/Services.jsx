@@ -43,25 +43,24 @@ export default function Services() {
               data-testid={`service-card-${s.key}`}
               className="group relative bg-white rounded-sm overflow-hidden border border-moffat-line hover:shadow-2xl transition-all hover:-translate-y-1.5"
             >
-              <div className="relative aspect-[5/4] overflow-hidden bg-moffat-navy">
+              <div className="relative aspect-square overflow-hidden bg-moffat-navyDeep">
                 <img
                   src={s.image}
                   alt={s.name}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-moffat-navy/70 via-moffat-navy/10 to-transparent" />
-                <div className="absolute top-4 left-4">
-                  <span className="font-display text-white text-xs tracking-widest bg-moffat-red px-2.5 py-1 rounded-sm">
+                <div className="absolute top-3 left-3">
+                  <span className="font-display text-white text-[11px] tracking-widest bg-moffat-red px-2 py-0.5 rounded-sm">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="absolute bottom-4 left-4 right-4 font-display text-2xl md:text-[26px] text-white uppercase leading-tight drop-shadow">
-                  {s.name}
-                </h3>
               </div>
               <div className="p-5 md:p-6">
-                <p className="text-sm text-moffat-muted leading-relaxed">
+                <h3 className="font-display text-lg md:text-xl text-moffat-navy uppercase leading-tight">
+                  {s.name}
+                </h3>
+                <p className="mt-2 text-sm text-moffat-muted leading-relaxed">
                   {s.blurb}
                 </p>
                 <a

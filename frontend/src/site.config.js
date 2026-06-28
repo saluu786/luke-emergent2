@@ -66,45 +66,95 @@ export const SERVICES = [
     blurb:
       "Luxurious, hard-wearing carpets supplied & expertly fitted for any room of the home.",
     image:
-      "https://images.pexels.com/photos/35964344/pexels-photo-35964344.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/0qyfk0vq_Carpets.png",
   },
   {
     key: "lvt",
     name: "Luxury Vinyl Tiles (LVT)",
     blurb:
       "Premium herringbone, plank and tile LVT — stylish, durable and built to last.",
-    image: "https://images.unsplash.com/photo-1769736436809-eab3de70b175?auto=format&fit=crop&w=1400&q=80",
+    image:
+      "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/9hkbx4vs_LVT.png",
   },
   {
     key: "vinyl-lino",
-    name: "Vinyl & Lino",
+    name: "Lino & Vinyl Flooring",
     blurb:
-      "Practical, easy-clean vinyl and lino in a huge choice of styles & finishes.",
+      "Practical, easy-clean lino & vinyl in a huge choice of styles & finishes.",
     image:
-      "https://images.pexels.com/photos/4846461/pexels-photo-4846461.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/32t8q72l_Lino.png",
   },
   {
     key: "stairs",
     name: "Stair Carpets & Runners",
     blurb:
-      "Beautifully fitted stair carpets and runners with a flawless finish, every time.",
+      "Beautifully fitted stair carpets and runners with a flawless finish.",
     image:
-      "https://images.pexels.com/photos/271743/pexels-photo-271743.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/qmwr312o_Stairs.png",
+  },
+  {
+    key: "carpet-tiles",
+    name: "Carpet Tiles",
+    blurb:
+      "Practical, durable carpet tiles — perfect for offices, shops & commercial spaces.",
+    image:
+      "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/rsa73vuc_tiles.png",
+  },
+  {
+    key: "safety",
+    name: "Safety Flooring",
+    blurb:
+      "Slip-resistant flooring for kitchens, bathrooms, schools, care homes and commercial premises.",
+    image:
+      "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/8n3rzxuz_safe.png",
   },
   {
     key: "commercial",
-    name: "Commercial & Safety Flooring",
+    name: "Domestic & Commercial",
     blurb:
-      "Carpet tiles, safety flooring & commercial-grade installations for any premises.",
-    image: "https://images.unsplash.com/photo-1631247869033-a8b88c0be391?auto=format&fit=crop&w=1400&q=80",
+      "Quality flooring solutions for homes, offices, retail, schools and care homes.",
+    image:
+      "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/0xh23y1l_domestic.png",
+  },
+  {
+    key: "landlord",
+    name: "Landlord & Letting",
+    blurb:
+      "Reliable, hard-wearing flooring for rental properties — quick turnarounds.",
+    image:
+      "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/qzfgtugz_Landlord.png",
   },
   {
     key: "screed",
-    name: "Floor Preparation & Screeding",
+    name: "Floor Screeding & Preparation",
     blurb:
-      "Subfloor repairs, levelling, screeding and damp proof membranes done right.",
+      "Professional screeding, subfloor repairs & levelling — the perfect start for a perfect finish.",
     image:
-      "https://images.pexels.com/photos/834892/pexels-photo-834892.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/9idr15ec_Screed.png",
+  },
+  {
+    key: "subfloor",
+    name: "Subfloor Repairs & Levelling",
+    blurb:
+      "Repairs to damaged subfloors, levelling and smoothing uneven floors — the perfect base.",
+    image:
+      "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/8rttkez1_sub.png",
+  },
+  {
+    key: "damp",
+    name: "Damp Proof Membranes",
+    blurb:
+      "The essential barrier against rising damp — protects your new flooring for the long term.",
+    image:
+      "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/l5cg55zk_damp.png",
+  },
+  {
+    key: "uplift",
+    name: "Uplift & Disposal",
+    blurb:
+      "We remove your old flooring, adhesive & underlay — clean, professional and hassle-free.",
+    image:
+      "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/dey2dvqx_Uplift.png",
   },
 ];
 
