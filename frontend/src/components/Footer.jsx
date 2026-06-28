@@ -1,6 +1,141 @@
 import React from "react";
-import { Phone, Mail, MapPin, Facebook } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook, Star } from "lucide-react";
 import { SITE, TOWNS } from "../site.config";
+
+/* Brand-coloured "Find us on" badges */
+function SocialBadges() {
+  return (
+    <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      {/* Facebook */}
+      <a
+        data-testid="footer-facebook"
+        href={SITE.facebookUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Find us on Facebook"
+        className="flex items-center gap-2 rounded-sm px-3 py-2.5 text-white font-bold text-sm hover:-translate-y-0.5 transition-transform shadow-md"
+        style={{ backgroundColor: "#1877F2" }}
+      >
+        <Facebook size={18} fill="currentColor" strokeWidth={0} />
+        <span>Facebook</span>
+      </a>
+
+      {/* Google reviews */}
+      <a
+        data-testid="footer-google"
+        href={SITE.googleUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Google reviews"
+        className="flex items-center gap-2 rounded-sm px-3 py-2.5 bg-white text-gray-800 font-bold text-sm hover:-translate-y-0.5 transition-transform shadow-md"
+      >
+        <GoogleGIcon />
+        <span>Google</span>
+        <span className="ml-auto flex items-center gap-0.5 text-yellow-500">
+          <Star size={12} fill="currentColor" strokeWidth={0} />
+        </span>
+      </a>
+
+      {/* Checkatrade */}
+      <a
+        data-testid="footer-checkatrade"
+        href={SITE.checkatradeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Find us on Checkatrade"
+        className="flex items-center gap-2 rounded-sm px-3 py-2.5 text-[#003B71] font-bold text-sm hover:-translate-y-0.5 transition-transform shadow-md"
+        style={{ backgroundColor: "#FFCC00" }}
+      >
+        <CheckatradeIcon />
+        <span>Checkatrade</span>
+      </a>
+
+      {/* Trustpilot */}
+      <a
+        data-testid="footer-trustpilot"
+        href={SITE.trustpilotUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Find us on Trustpilot"
+        className="flex items-center gap-2 rounded-sm px-3 py-2.5 text-white font-bold text-sm hover:-translate-y-0.5 transition-transform shadow-md"
+        style={{ backgroundColor: "#00B67A" }}
+      >
+        <TrustpilotIcon />
+        <span>Trustpilot</span>
+      </a>
+    </div>
+  );
+}
+
+/* Inline SVG: Google "G" multi-coloured */
+function GoogleGIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 48 48"
+      aria-hidden="true"
+      className="flex-shrink-0"
+    >
+      <path
+        fill="#FFC107"
+        d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6 8-11.3 8a12 12 0 1 1 0-24c3.1 0 6 1.2 8.1 3.1l5.7-5.7C34.5 6.4 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"
+      />
+      <path
+        fill="#FF3D00"
+        d="M6.3 14.7l6.6 4.8C14.6 16 18.9 13 24 13c3.1 0 6 1.2 8.1 3.1l5.7-5.7C34.5 6.4 29.5 4 24 4 16.3 4 9.6 8.3 6.3 14.7z"
+      />
+      <path
+        fill="#4CAF50"
+        d="M24 44c5.4 0 10.3-2.1 14-5.5l-6.5-5.5c-2 1.5-4.6 2.4-7.5 2.4-5.3 0-9.7-3.4-11.3-8L6 32.5C9.3 39.1 16 44 24 44z"
+      />
+      <path
+        fill="#1976D2"
+        d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.5l6.5 5.5C42.6 35.7 44 30.2 44 24c0-1.3-.1-2.4-.4-3.5z"
+      />
+    </svg>
+  );
+}
+
+/* Inline SVG: Checkatrade-style checkmark badge */
+function CheckatradeIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="flex-shrink-0"
+    >
+      <path
+        d="M5 12.5l4 4L19 6.5"
+        stroke="#E30613"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
+/* Inline SVG: Trustpilot star */
+function TrustpilotIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="flex-shrink-0"
+    >
+      <polygon
+        fill="#FFFFFF"
+        points="12,2 14.91,8.42 22,9.27 16.5,13.97 18,21 12,17.27 6,21 7.5,13.97 2,9.27 9.09,8.42"
+      />
+    </svg>
+  );
+}
 
 export default function Footer() {
   return (
@@ -18,7 +153,7 @@ export default function Footer() {
                 className="h-14 w-14 rounded-full bg-white p-0.5"
               />
               <div className="leading-none">
-                <p className="font-display text-lg">CARPET & LINO</p>
+                <p className="font-display text-lg">CARPET &amp; LINO</p>
                 <p className="text-xs font-bold text-moffat-red tracking-[0.18em] uppercase mt-1">
                   Fitted by A.Moffat
                 </p>
@@ -26,31 +161,14 @@ export default function Footer() {
             </div>
             <p className="mt-5 text-white/70 text-sm leading-relaxed max-w-sm">
               Quality flooring fitted to perfection. Carpets, Lino, Vinyl, LVT,
-              floor preparation and more — proudly serving County Durham & the
+              floor preparation and more — proudly serving County Durham &amp; the
               North East for over 20 years.
             </p>
-            <div className="mt-5 flex items-center gap-2">
-              <a
-                data-testid="footer-facebook"
-                href={SITE.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="h-10 w-10 rounded-sm bg-white/10 hover:bg-moffat-red inline-flex items-center justify-center transition-colors"
-              >
-                <Facebook size={18} />
-              </a>
-              <a
-                data-testid="footer-google"
-                href={SITE.googleUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Google reviews"
-                className="h-10 px-4 rounded-sm bg-white/10 hover:bg-moffat-red inline-flex items-center justify-center text-sm font-bold transition-colors"
-              >
-                Google Reviews ★
-              </a>
-            </div>
+
+            <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.18em] text-moffat-red">
+              Find us on
+            </p>
+            <SocialBadges />
           </div>
 
           <div className="md:col-span-4">
@@ -64,7 +182,11 @@ export default function Footer() {
                   href={`tel:${SITE.phoneTel}`}
                   className="flex items-center gap-3 text-white/90 hover:text-white"
                 >
-                  <Phone size={16} className="text-moffat-red" strokeWidth={2.5} />
+                  <Phone
+                    size={16}
+                    className="text-moffat-red"
+                    strokeWidth={2.5}
+                  />
                   <span className="font-semibold">Call us today</span>
                 </a>
               </li>
@@ -89,12 +211,20 @@ export default function Footer() {
                   href={`mailto:${SITE.email}`}
                   className="flex items-center gap-3 text-white/90 hover:text-white"
                 >
-                  <Mail size={16} className="text-moffat-red" strokeWidth={2.5} />
+                  <Mail
+                    size={16}
+                    className="text-moffat-red"
+                    strokeWidth={2.5}
+                  />
                   <span className="font-semibold">Email us</span>
                 </a>
               </li>
               <li className="flex items-center gap-3 text-white/90">
-                <MapPin size={16} className="text-moffat-red" strokeWidth={2.5} />
+                <MapPin
+                  size={16}
+                  className="text-moffat-red"
+                  strokeWidth={2.5}
+                />
                 <span className="font-semibold">{SITE.coverage}</span>
               </li>
             </ul>
@@ -112,7 +242,8 @@ export default function Footer() {
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <p className="text-xs text-white/60">
-            © {new Date().getFullYear()} Carpet & Lino Fitted by A.Moffat. All rights reserved.
+            © {new Date().getFullYear()} Carpet &amp; Lino Fitted by A.Moffat.
+            All rights reserved.
           </p>
           <p className="font-display text-xs text-white/70 tracking-widest">
             QUALITY WORK • GREAT FINISH • BUILT TO LAST

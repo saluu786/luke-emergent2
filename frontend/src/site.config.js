@@ -11,6 +11,9 @@ export const SITE = {
   whatsappUrl: "https://wa.me/447956115049",
   whatsappButtonImg:
     "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/ut4jhwrn_WhatsAppButtonGreenSmall.png",
+  // TODO: replace with real Checkatrade & Trustpilot profile URLs
+  checkatradeUrl: "https://www.checkatrade.com/",
+  trustpilotUrl: "https://uk.trustpilot.com/",
   facebookUrl: "https://www.facebook.com/share/1E5TZoRRbX/?mibextid=wwXIfr",
   googleUrl: "https://share.google/WBuNSVH01vWGEtnRJ",
   coverage: "County Durham & the North East",
