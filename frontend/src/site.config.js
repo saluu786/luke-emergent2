@@ -16,8 +16,22 @@ export const SITE = {
     "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/qik9gvk3_Logo.png",
   qrUrl:
     "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/vs91kvt8_QRCode%20%281%29.png",
-  coverUrl:
-    "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/fnloyblz_cover%20best.png",
+};
+
+// User's branded marketing posters (kept for Gallery + accents)
+export const BRAND_POSTERS = {
+  cover:
+    "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/qu81p6xk_cover%20best.png",
+  carpets:
+    "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/wc7w21g1_Carpets.png",
+  domestic:
+    "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/w0nevtqt_domestic.png",
+  damp:
+    "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/82mm9kk4_damp.png",
+  company:
+    "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/80le7s03_Company.png",
+  quote:
+    "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/fjekftos_Qote.png",
 };
 
 export const TOWNS = [
@@ -43,38 +57,39 @@ export const SERVICES = [
     key: "carpets",
     name: "Carpets",
     blurb:
-      "Luxurious, hard-wearing carpets supplied & expertly fitted for any room.",
+      "Luxurious, hard-wearing carpets supplied & expertly fitted for any room of the home.",
     image:
-      "https://images.pexels.com/photos/35964344/pexels-photo-35964344.jpeg",
+      "https://images.pexels.com/photos/35964344/pexels-photo-35964344.jpeg?auto=compress&cs=tinysrgb&w=1400",
   },
   {
     key: "lvt",
     name: "Luxury Vinyl Tiles (LVT)",
     blurb:
-      "Premium herringbone & plank LVT — stylish, durable and built to last.",
-    image: "https://images.unsplash.com/photo-1769736436809-eab3de70b175",
+      "Premium herringbone, plank and tile LVT — stylish, durable and built to last.",
+    image: "https://images.unsplash.com/photo-1769736436809-eab3de70b175?auto=format&fit=crop&w=1400&q=80",
   },
   {
     key: "vinyl-lino",
     name: "Vinyl & Lino",
     blurb:
       "Practical, easy-clean vinyl and lino in a huge choice of styles & finishes.",
-    image: "https://images.unsplash.com/photo-1588606805498-5c212783a722",
+    image:
+      "https://images.pexels.com/photos/4846461/pexels-photo-4846461.jpeg?auto=compress&cs=tinysrgb&w=1400",
   },
   {
     key: "stairs",
     name: "Stair Carpets & Runners",
     blurb:
-      "Beautifully fitted stair carpets and runners with a flawless finish.",
+      "Beautifully fitted stair carpets and runners with a flawless finish, every time.",
     image:
-      "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80",
+      "https://images.pexels.com/photos/271743/pexels-photo-271743.jpeg?auto=compress&cs=tinysrgb&w=1400",
   },
   {
     key: "commercial",
     name: "Commercial & Safety Flooring",
     blurb:
       "Carpet tiles, safety flooring & commercial-grade installations for any premises.",
-    image: "https://images.unsplash.com/photo-1631247869033-a8b88c0be391",
+    image: "https://images.unsplash.com/photo-1631247869033-a8b88c0be391?auto=format&fit=crop&w=1400&q=80",
   },
   {
     key: "screed",
@@ -82,7 +97,7 @@ export const SERVICES = [
     blurb:
       "Subfloor repairs, levelling, screeding and damp proof membranes done right.",
     image:
-      "https://images.pexels.com/photos/8092442/pexels-photo-8092442.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/834892/pexels-photo-834892.jpeg?auto=compress&cs=tinysrgb&w=1400",
   },
 ];
 

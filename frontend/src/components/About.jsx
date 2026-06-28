@@ -1,6 +1,6 @@
 import React from "react";
 import { Check } from "lucide-react";
-import { CLIENTS, SITE } from "../site.config";
+import { CLIENTS, SITE, BRAND_POSTERS } from "../site.config";
 
 const MISSION_POINTS = [
   "Professional, reliable service",
@@ -8,7 +8,7 @@ const MISSION_POINTS = [
   "Quality products from trusted suppliers",
   "Expert installation with attention to detail",
   "A clean, tidy and respectful service",
-  "Flooring you'll be proud of for years to come",
+  "Flooring you'll be proud of for years",
 ];
 
 export default function About() {
@@ -16,25 +16,27 @@ export default function About() {
     <section
       id="about"
       data-testid="about-section"
-      className="section-pad bg-moffat-bg"
+      className="section-pad bg-moffat-paper"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          {/* Left: Mission */}
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-moffat-red">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left: text */}
+          <div className="lg:col-span-7">
+            <p className="font-script text-3xl text-moffat-red leading-none">
               About us
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-moffat-navy mt-2 tracking-tight leading-tight">
-              Trusted local flooring specialists.
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-moffat-navy mt-3 uppercase leading-[0.95]">
+              Trusted local<br />
+              flooring<br />
+              <span className="brush-underline text-moffat-charcoal">specialists.</span>
             </h2>
-            <p className="mt-5 text-gray-700 text-base sm:text-lg leading-relaxed">
+            <p className="mt-6 text-base sm:text-lg text-moffat-text leading-relaxed">
               Welcome to <strong>Carpet & Lino Fitted by A.Moffat</strong> —
               proudly serving County Durham and the surrounding areas. We
               specialise in supplying and fitting high-quality flooring for
               homes, landlords, letting agents and commercial properties.
             </p>
-            <p className="mt-4 text-gray-700 text-base leading-relaxed">
+            <p className="mt-4 text-base text-moffat-muted leading-relaxed">
               From your free measure and quotation through to the final
               installation, expect honest advice, competitive prices, reliable
               workmanship and a friendly, professional service you can trust.
@@ -42,58 +44,46 @@ export default function About() {
 
             <ul className="mt-7 grid sm:grid-cols-2 gap-3">
               {MISSION_POINTS.map((p) => (
-                <li
-                  key={p}
-                  className="flex items-start gap-3 text-sm text-gray-800"
-                >
-                  <span className="mt-0.5 h-5 w-5 rounded-full bg-moffat-navy/10 flex items-center justify-center flex-shrink-0">
-                    <Check
-                      size={13}
-                      strokeWidth={3}
-                      className="text-moffat-navy"
-                    />
+                <li key={p} className="flex items-start gap-3 text-[15px]">
+                  <span className="mt-0.5 h-5 w-5 rounded-sm bg-moffat-red flex items-center justify-center flex-shrink-0">
+                    <Check size={13} strokeWidth={3.5} className="text-white" />
                   </span>
-                  <span className="font-medium leading-snug">{p}</span>
+                  <span className="font-semibold text-moffat-text leading-snug">{p}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-8 inline-flex items-center gap-3 brand-stripe text-white font-display font-extrabold text-lg px-5 py-3 rounded-md">
-              {SITE.microTagline}
+            <div className="mt-8 bg-moffat-navy text-white px-5 py-4 rounded-sm inline-flex items-center gap-3 border-l-4 border-moffat-red">
+              <span className="font-display text-lg md:text-xl">QUALITY WORK</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-moffat-red" />
+              <span className="font-display text-lg md:text-xl">GREAT FINISH</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-moffat-red" />
+              <span className="font-display text-lg md:text-xl">BUILT TO LAST</span>
             </div>
           </div>
 
-          {/* Right: Who we work with + image */}
-          <div className="space-y-6">
-            <div className="relative rounded-2xl overflow-hidden border border-gray-200 shadow-lg">
+          {/* Right: who we work with + poster */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="relative rounded-sm overflow-hidden border border-moffat-line shadow-lg bg-moffat-navy">
               <img
-                src="https://images.unsplash.com/photo-1631247869033-a8b88c0be391"
-                alt="Quality flooring installation"
-                className="w-full h-72 md:h-80 object-cover"
+                src={BRAND_POSTERS.company}
+                alt="Reliable & professional service"
+                className="w-full h-auto block"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-moffat-navy/80 via-transparent to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
-                <p className="font-display font-extrabold text-xl">
-                  Quality Work • Great Finish • Built To Last
-                </p>
-                <p className="text-sm text-white/80 mt-1">
-                  We treat every property as if it were our own.
-                </p>
-              </div>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-2xl p-6 md:p-7">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-moffat-red">
+            <div className="bg-white border border-moffat-line rounded-sm p-6">
+              <p className="font-script text-2xl text-moffat-red leading-none">
                 Who we work with
               </p>
-              <h3 className="font-display text-xl font-extrabold text-moffat-navy mt-1">
+              <h3 className="font-display text-xl text-moffat-navy mt-2 uppercase">
                 Domestic, Commercial & Letting
               </h3>
               <div className="mt-4 flex flex-wrap gap-2">
                 {CLIENTS.map((c) => (
                   <span
                     key={c}
-                    className="text-sm font-medium text-gray-800 bg-moffat-bg border border-gray-200 rounded-full px-3 py-1.5"
+                    className="text-[13px] font-semibold text-moffat-navy bg-moffat-cream border border-moffat-line rounded-full px-3 py-1.5"
                   >
                     {c}
                   </span>

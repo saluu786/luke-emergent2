@@ -22,28 +22,17 @@ const SERVICE_OPTIONS = [
   "Stair Carpets & Runners",
   "Safety Flooring",
   "Floor Screeding / Preparation",
-  "Subfloor Repairs / Damp Proof Membrane",
+  "Subfloor Repairs / DPM",
   "Uplift & Disposal",
   "Other / Not sure",
 ];
 
-const PROPERTY_OPTIONS = [
-  "Home",
-  "Rental / Letting",
-  "New Build",
-  "Commercial",
-  "Other",
-];
+const PROPERTY_OPTIONS = ["Home", "Rental / Letting", "New Build", "Commercial", "Other"];
 
 export default function QuoteForm() {
   const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    postcode: "",
-    property_type: "",
-    service: "",
-    message: "",
+    name: "", phone: "", email: "", postcode: "",
+    property_type: "", service: "", message: "",
   });
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -72,9 +61,7 @@ export default function QuoteForm() {
       toast.success("Thanks! We'll be in touch shortly.");
     } catch (err) {
       console.error(err);
-      toast.error(
-        "Couldn't send your request. Please WhatsApp or call us directly.",
-      );
+      toast.error("Couldn't send your request. Please WhatsApp or call us directly.");
     } finally {
       setSubmitting(false);
     }
@@ -84,24 +71,24 @@ export default function QuoteForm() {
     <section
       id="quote"
       data-testid="quote-section"
-      className="section-pad bg-moffat-bg"
+      className="section-pad bg-moffat-paper"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
-          {/* Left: Contact info / QR */}
-          <aside className="lg:col-span-2 space-y-5">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left: Contact + QR */}
+          <aside className="lg:col-span-5 space-y-5">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-moffat-red">
+              <p className="font-script text-3xl text-moffat-red leading-none">
                 Get in touch
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-moffat-navy mt-2 tracking-tight leading-tight">
-                Free measure & quotation.
-                <br />
-                No obligation.
+              <h2 className="font-display text-4xl sm:text-5xl text-moffat-navy mt-3 uppercase leading-[0.95]">
+                Free measure<br />
+                &amp; quotation.<br />
+                <span className="text-moffat-red">No obligation.</span>
               </h2>
-              <p className="mt-3 text-gray-600 text-base">
-                Fill in the form and we'll be in touch — or message us straight
-                on WhatsApp for the fastest reply.
+              <p className="mt-4 text-moffat-muted text-base">
+                Fill the form and we'll be in touch — or message us straight on
+                WhatsApp for the fastest reply.
               </p>
             </div>
 
@@ -111,16 +98,16 @@ export default function QuoteForm() {
                 href={SITE.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 bg-white border border-gray-200 hover:border-moffat-whatsapp rounded-xl p-4 transition-all hover:-translate-y-0.5 hover:shadow-md group"
+                className="flex items-center gap-4 bg-white border border-moffat-line hover:border-moffat-whatsapp rounded-sm p-4 transition-all hover:-translate-y-0.5 hover:shadow-md group"
               >
                 <span
-                  className="h-11 w-11 rounded-full flex items-center justify-center text-white"
+                  className="h-11 w-11 rounded-sm flex items-center justify-center text-white"
                   style={{ backgroundColor: "#25d366" }}
                 >
                   <MessageCircle size={20} strokeWidth={2.5} />
                 </span>
                 <div className="flex-1">
-                  <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                  <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
                     WhatsApp
                   </p>
                   <p className="font-bold text-moffat-navy">{SITE.phone}</p>
@@ -133,13 +120,13 @@ export default function QuoteForm() {
               <a
                 data-testid="contact-call"
                 href={`tel:${SITE.phoneTel}`}
-                className="flex items-center gap-4 bg-white border border-gray-200 hover:border-moffat-navy rounded-xl p-4 transition-all hover:-translate-y-0.5 hover:shadow-md group"
+                className="flex items-center gap-4 bg-white border border-moffat-line hover:border-moffat-navy rounded-sm p-4 transition-all hover:-translate-y-0.5 hover:shadow-md group"
               >
-                <span className="h-11 w-11 rounded-full bg-moffat-navy/10 text-moffat-navy flex items-center justify-center">
+                <span className="h-11 w-11 rounded-sm bg-moffat-navy text-white flex items-center justify-center">
                   <Phone size={20} strokeWidth={2.5} />
                 </span>
                 <div className="flex-1">
-                  <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                  <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
                     Call
                   </p>
                   <p className="font-bold text-moffat-navy">{SITE.phone}</p>
@@ -152,13 +139,13 @@ export default function QuoteForm() {
               <a
                 data-testid="contact-email"
                 href={`mailto:${SITE.email}`}
-                className="flex items-center gap-4 bg-white border border-gray-200 hover:border-moffat-red rounded-xl p-4 transition-all hover:-translate-y-0.5 hover:shadow-md group"
+                className="flex items-center gap-4 bg-white border border-moffat-line hover:border-moffat-red rounded-sm p-4 transition-all hover:-translate-y-0.5 hover:shadow-md group"
               >
-                <span className="h-11 w-11 rounded-full bg-moffat-red/10 text-moffat-red flex items-center justify-center">
+                <span className="h-11 w-11 rounded-sm bg-moffat-red text-white flex items-center justify-center">
                   <Mail size={20} strokeWidth={2.5} />
                 </span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                  <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
                     Email
                   </p>
                   <p className="font-bold text-moffat-navy truncate">
@@ -170,63 +157,55 @@ export default function QuoteForm() {
                 </span>
               </a>
 
-              <div className="flex items-center gap-3 px-1 pt-1 text-sm text-gray-600">
-                <MapPin
-                  size={16}
-                  className="text-moffat-navy"
-                  strokeWidth={2.5}
-                />
+              <div className="flex items-center gap-3 px-1 pt-1 text-sm text-moffat-muted">
+                <MapPin size={16} className="text-moffat-navy" strokeWidth={2.5} />
                 <span>
-                  Covering <strong>{SITE.coverage}</strong>
+                  Covering <strong className="text-moffat-navy">{SITE.coverage}</strong>
                 </span>
               </div>
             </div>
 
-            {/* QR Code - hidden on small mobile, shown md+ */}
-            <div className="hidden md:flex items-center gap-4 bg-white border border-gray-200 rounded-xl p-4">
+            <div className="hidden md:flex items-center gap-4 bg-moffat-navy text-white border border-moffat-line rounded-sm p-4">
               <img
                 src={SITE.qrUrl}
                 alt="WhatsApp QR code"
-                className="h-24 w-24 rounded-md border border-gray-200"
+                className="h-24 w-24 rounded-sm bg-white p-1"
               />
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-moffat-red">
                   Scan with your phone
                 </p>
-                <p className="font-display font-extrabold text-moffat-navy text-lg leading-tight mt-1">
-                  Message us on WhatsApp
+                <p className="font-display text-lg leading-tight mt-1">
+                  MESSAGE US ON WHATSAPP
                 </p>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-white/70 mt-1">
                   Quickest way to get a quote.
                 </p>
               </div>
             </div>
           </aside>
 
-          {/* Right: Form */}
-          <div className="lg:col-span-3">
-            <div className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-7 md:p-8 shadow-sm">
+          {/* Right: form */}
+          <div className="lg:col-span-7">
+            <div className="bg-white border border-moffat-line rounded-sm p-5 sm:p-7 md:p-8 shadow-sm">
               {success ? (
-                <div
-                  data-testid="quote-success"
-                  className="text-center py-10 px-4 animate-float-up"
-                >
-                  <div className="mx-auto h-16 w-16 rounded-full bg-moffat-whatsapp/15 text-moffat-whatsapp flex items-center justify-center">
+                <div data-testid="quote-success" className="text-center py-10 px-4 animate-float-up">
+                  <div className="mx-auto h-16 w-16 rounded-sm bg-moffat-whatsapp/15 text-moffat-whatsapp flex items-center justify-center">
                     <Check size={32} strokeWidth={3} />
                   </div>
-                  <h3 className="mt-5 font-display text-2xl font-extrabold text-moffat-navy">
-                    Thanks — we've got your request!
+                  <h3 className="mt-5 font-display text-3xl text-moffat-navy uppercase">
+                    Thanks — got it!
                   </h3>
-                  <p className="mt-2 text-gray-600 max-w-md mx-auto">
-                    We'll be in touch shortly to arrange your free measure &
-                    quotation. For the fastest reply, message us on WhatsApp:
+                  <p className="mt-2 text-moffat-muted max-w-md mx-auto">
+                    We've received your request and will be in touch shortly to
+                    arrange your free measure & quotation.
                   </p>
                   <a
                     data-testid="quote-success-whatsapp"
                     href={SITE.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center gap-2 text-white font-bold px-6 py-3 rounded-md"
+                    className="mt-5 inline-flex items-center gap-2 text-white font-bold px-6 py-3 rounded-sm"
                     style={{ backgroundColor: "#25d366" }}
                   >
                     <MessageCircle size={18} strokeWidth={2.5} />
@@ -234,11 +213,7 @@ export default function QuoteForm() {
                   </a>
                 </div>
               ) : (
-                <form
-                  data-testid="quote-form"
-                  onSubmit={onSubmit}
-                  className="space-y-4"
-                >
+                <form data-testid="quote-form" onSubmit={onSubmit} className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <Field label="Your name *">
                       <input
@@ -299,9 +274,7 @@ export default function QuoteForm() {
                       >
                         <option value="">Select…</option>
                         {PROPERTY_OPTIONS.map((p) => (
-                          <option key={p} value={p}>
-                            {p}
-                          </option>
+                          <option key={p} value={p}>{p}</option>
                         ))}
                       </select>
                     </Field>
@@ -314,9 +287,7 @@ export default function QuoteForm() {
                       >
                         <option value="">Select…</option>
                         {SERVICE_OPTIONS.map((s) => (
-                          <option key={s} value={s}>
-                            {s}
-                          </option>
+                          <option key={s} value={s}>{s}</option>
                         ))}
                       </select>
                     </Field>
@@ -337,19 +308,19 @@ export default function QuoteForm() {
                     data-testid="quote-submit"
                     type="submit"
                     disabled={submitting}
-                    className="w-full inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep disabled:opacity-70 disabled:cursor-not-allowed text-white font-bold text-base px-6 py-4 rounded-md shadow-md transition-all hover:-translate-y-0.5"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep disabled:opacity-70 disabled:cursor-not-allowed text-white font-bold text-base px-6 py-4 rounded-sm shadow-md transition-all hover:-translate-y-0.5"
                   >
                     {submitting ? (
                       <>
                         <Loader2 size={18} className="animate-spin" />
-                        Sending…
+                        SENDING…
                       </>
                     ) : (
-                      <>Request My Free Quote</>
+                      <>REQUEST MY FREE QUOTE</>
                     )}
                   </button>
 
-                  <p className="text-xs text-gray-500 text-center">
+                  <p className="text-xs text-moffat-muted text-center">
                     By submitting you agree to be contacted about your enquiry.
                     Prefer to talk?{" "}
                     <a
@@ -372,12 +343,12 @@ export default function QuoteForm() {
 }
 
 const inputCls =
-  "block w-full rounded-md border border-gray-300 bg-white px-3.5 py-3 text-base text-gray-900 placeholder-gray-400 shadow-sm focus:border-moffat-navy focus:ring-2 focus:ring-moffat-navy/15 focus:outline-none transition-colors";
+  "block w-full rounded-sm border border-moffat-line bg-white px-3.5 py-3 text-base text-moffat-text placeholder-moffat-muted/60 shadow-sm focus:border-moffat-navy focus:ring-2 focus:ring-moffat-navy/15 focus:outline-none transition-colors";
 
 function Field({ label, children }) {
   return (
     <label className="block">
-      <span className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+      <span className="block text-xs font-bold uppercase tracking-wider text-moffat-muted mb-1.5">
         {label}
       </span>
       {children}

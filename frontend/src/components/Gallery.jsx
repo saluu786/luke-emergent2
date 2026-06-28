@@ -1,37 +1,14 @@
 import React, { useState } from "react";
-import { X } from "lucide-react";
+import { X, Maximize2 } from "lucide-react";
+import { BRAND_POSTERS } from "../site.config";
 
 const POSTERS = [
-  {
-    url: "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/qu81p6xk_cover%20best.png",
-    title: "Quality Flooring Fitted To Perfection",
-    tag: "Hero",
-  },
-  {
-    url: "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/wc7w21g1_Carpets.png",
-    title: "Carpets — Supply & Fitting",
-    tag: "Carpets",
-  },
-  {
-    url: "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/w0nevtqt_domestic.png",
-    title: "Domestic & Commercial Work",
-    tag: "All Properties",
-  },
-  {
-    url: "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/82mm9kk4_damp.png",
-    title: "Damp Proof Membranes",
-    tag: "Subfloor",
-  },
-  {
-    url: "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/80le7s03_Company.png",
-    title: "Reliable & Professional Service",
-    tag: "About",
-  },
-  {
-    url: "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/fjekftos_Qote.png",
-    title: "Free Measure & Quotation",
-    tag: "Free Quote",
-  },
+  { url: BRAND_POSTERS.cover, title: "Quality Flooring Fitted To Perfection", tag: "Hero" },
+  { url: BRAND_POSTERS.carpets, title: "Carpets — Supply & Fitting", tag: "Carpets" },
+  { url: BRAND_POSTERS.domestic, title: "Domestic & Commercial Work", tag: "All Properties" },
+  { url: BRAND_POSTERS.damp, title: "Damp Proof Membranes", tag: "Subfloor" },
+  { url: BRAND_POSTERS.company, title: "Reliable & Professional Service", tag: "About" },
+  { url: BRAND_POSTERS.quote, title: "Free Measure & Quotation", tag: "Free Quote" },
 ];
 
 export default function Gallery() {
@@ -41,30 +18,32 @@ export default function Gallery() {
     <section
       id="gallery"
       data-testid="gallery-section"
-      className="section-pad bg-white"
+      className="section-pad bg-moffat-paper"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-moffat-red">
-            Our work in pictures
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-moffat-navy mt-2 tracking-tight">
-            Bold finishes. Honest service.
-          </h2>
-          <p className="mt-3 text-gray-600 text-base sm:text-lg leading-relaxed">
-            A look at the services we offer across County Durham — tap any
-            image to enlarge.
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+          <div>
+            <p className="font-script text-3xl text-moffat-red leading-none">
+              Our work in pictures
+            </p>
+            <h2 className="font-display text-4xl sm:text-5xl text-moffat-navy mt-3 uppercase">
+              Bold finishes.<br />Honest service.
+            </h2>
+          </div>
+          <p className="text-moffat-muted text-base md:text-right max-w-sm">
+            Tap any image to enlarge. A look at the services we offer across
+            County Durham.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {POSTERS.map((p, idx) => (
             <button
               key={p.url}
               type="button"
               data-testid={`gallery-tile-${idx}`}
               onClick={() => setActive(p)}
-              className="group relative overflow-hidden rounded-xl border border-gray-200 bg-moffat-navyDeep aspect-square text-left shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-moffat-red"
+              className="group relative overflow-hidden rounded-sm border border-moffat-line bg-moffat-navy aspect-square text-left shadow-md hover:shadow-2xl transition-all hover:-translate-y-1.5 focus:outline-none focus:ring-2 focus:ring-moffat-red"
             >
               <img
                 src={p.url}
@@ -72,23 +51,19 @@ export default function Gallery() {
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
               />
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none" />
               <div className="absolute top-3 left-3">
-                <span className="inline-flex items-center bg-moffat-red text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded">
+                <span className="font-display text-white text-[11px] tracking-widest bg-moffat-red px-2.5 py-1 rounded-sm">
                   {p.tag}
                 </span>
               </div>
-              <div className="absolute bottom-0 left-0 right-0 p-4">
-                <p className="text-white font-display font-extrabold text-base sm:text-lg leading-tight drop-shadow">
-                  {p.title}
-                </p>
+              <div className="absolute top-3 right-3 h-8 w-8 rounded-full bg-white/90 text-moffat-navy inline-flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <Maximize2 size={14} strokeWidth={2.5} />
               </div>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Lightbox */}
       {active && (
         <div
           data-testid="gallery-lightbox"
@@ -112,7 +87,7 @@ export default function Gallery() {
             src={active.url}
             alt={active.title}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[88vh] max-w-[94vw] object-contain rounded-lg shadow-2xl"
+            className="max-h-[88vh] max-w-[94vw] object-contain rounded-md shadow-2xl"
           />
         </div>
       )}

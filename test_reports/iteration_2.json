@@ -1,0 +1,40 @@
+{
+  "summary": "Iteration 2 (post-redesign) full end-to-end testing of A.Moffat Flooring site. Backend unchanged - 11/11 pytest pass. Frontend redesign verified: new hero headline with Archivo Black + Caveat fonts, 6 service cards w/ images, 6 branded poster Gallery tiles + lightbox open/close, Coverage 15 towns, mobile sticky bar (mobile-only), mobile hamburger with Gallery link, quote form happy + validation, all deep links present, no horizontal overflow at 390/768/1440. One UX miss: ESC key does NOT close the gallery lightbox.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Gallery.jsx",
+        "issue": "Lightbox does not close on ESC keypress. The dialog has role='dialog' aria-modal='true' but no document keydown listener is attached for Escape. Click-outside and close-button both work. To fix: add useEffect that adds/removes a keydown listener (key === 'Escape' -> setActive(null)). Verified during automated test: opening tile then pressing Escape leaves lightbox count=1.",
+        "selector": "[data-testid=\"gallery-lightbox\"]",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_quote_api.py",
+    "/app/test_reports/pytest/quote_api.xml"
+  ],
+  "action_items": [
+    "Add ESC keypress handler to Gallery.jsx lightbox (useEffect on document keydown -> close when key==='Escape')."
+  ],
+  "critical_code_review_comments": [
+    "Gallery.jsx: lightbox lacks Escape-key dismissal handler despite role=dialog/aria-modal=true semantics promising it. Add document-level keydown listener inside a useEffect cleanup.",
+    "Gallery.jsx: no focus trap or initial focus on the close button when lightbox opens; minor a11y improvement.",
+    "QuoteForm.jsx: empty-form submission is blocked by HTML5 required (browser bubble) before the JS toast fires. The JS toast 'Please enter your name and phone number.' is therefore unreachable through normal UX. Either remove the redundant required attribute or rely solely on HTML5 - currently both layers exist (works, but the JS branch is effectively dead code).",
+    "server.py: logger is defined AFTER it is referenced inside submit_quote's except block - move logging.basicConfig + logger above @api_router decorators (carried forward from iteration 1, not fixed).",
+    "server.py: @app.on_event('shutdown') is deprecated in FastAPI - prefer lifespan context manager (carried forward).",
+    "Hero.jsx: stock Unsplash image (line 122) used as primary hero visual rather than user's branded poster - user previously said they liked their own posters; consider swapping to BRAND_POSTERS.cover.",
+    "No rate limiting / captcha on public POST /api/quote - production spam risk."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "100% (11/11)", "frontend": "~95% (1 minor ESC-handler miss in Gallery)" },
+  "test_credentials": "None - public marketing site",
+  "seed_data_creation": "A few TEST_-prefixed entries added to quote_requests collection via POST /api/quote during pytest + Playwright runs. Safe to purge.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend identical to iteration 1; pytest suite at /app/backend/tests/test_quote_api.py covers health, root, quote create (minimal/full/null-optional), validation (missing name/phone, empty name, invalid email), quote list (returns list, sorted newest first, no _id leak) - all 11 PASS. Frontend redesign verified at https://flooring-mobile.preview.emergentagent.com: hero headline contains 'QUALITY FLOORING ... PERFECTION.', fonts loaded as Archivo Black + DM Sans, all 6 service cards visible (carpets/lvt/vinyl-lino/stairs/commercial/screed) with no broken images, all 6 gallery tiles (gallery-tile-0..5) clickable opening gallery-lightbox, lightbox closes via close-button & backdrop-click but NOT via ESC (bug), Coverage lists all 15 towns, sticky-bottom-bar visible on mobile (390) only, hamburger opens with Gallery link in nav, quote happy path returns quote-success screen, deep links tel:+447956115049 / https://wa.me/447956115049 / mailto:adammoffat1605@icloud.com all present, 0px horizontal overflow at 390/768/1440. No console/page errors.",
+  "rca_of_the_issue": "Gallery ESC bug RCA: Gallery.jsx renders the modal markup with role='dialog' and aria-modal='true', and binds onClick to the backdrop and close button, but it does NOT subscribe to document 'keydown'. Reproduction: load /, scroll to #gallery, click any gallery-tile-N, press Escape - lightbox remains open. Fix: useEffect(() => { const h = e => e.key==='Escape' && setActive(null); document.addEventListener('keydown', h); return () => document.removeEventListener('keydown', h); }, []);"
+}

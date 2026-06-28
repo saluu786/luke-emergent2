@@ -1,20 +1,16 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { SERVICES } from "../site.config";
 
-const FULL_LIST = [
-  "Carpet Supply & Fitting",
-  "Lino & Vinyl Supply & Fitting",
-  "LVT Supply & Fitting",
+const EXTRA_SERVICES = [
   "Carpet Tile Installation",
   "Safety Flooring Installation",
-  "Stair Carpets & Runners",
-  "Floor Screeding",
-  "Floor Preparation",
   "Subfloor Repairs & Levelling",
   "Damp Proof Membranes (DPM)",
-  "Uplift & Disposal of Old Flooring",
+  "Uplift & Disposal",
   "Insurance Work",
+  "Landlord Refurbishments",
+  "New Build Flooring",
 ];
 
 export default function Services() {
@@ -22,59 +18,58 @@ export default function Services() {
     <section
       id="services"
       data-testid="services-section"
-      className="section-pad"
+      className="section-pad bg-moffat-cream relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 max-w-3xl md:max-w-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-moffat-red">
-              Products & Services
+            <p className="font-script text-3xl text-moffat-red leading-none">
+              Products & services
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-moffat-navy mt-2 tracking-tight">
-              A complete flooring solution,
-              <br className="hidden md:block" />
-              start to finish.
+            <h2 className="font-display text-4xl sm:text-5xl text-moffat-navy mt-3 uppercase max-w-xl">
+              Everything under<br />one roof.
             </h2>
           </div>
-          <p className="text-gray-600 text-base max-w-md md:text-right">
-            No job too big or too small — from a single room to full property
-            refurbishments, new builds and commercial fit-outs.
+          <p className="text-moffat-muted text-base max-w-sm md:text-right leading-relaxed">
+            No job too big or too small — from a single room to full refurbs,
+            new builds and commercial fit-outs.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {SERVICES.map((s, idx) => (
             <article
               key={s.key}
               data-testid={`service-card-${s.key}`}
-              className="group relative bg-white rounded-xl overflow-hidden border border-gray-200 hover:border-moffat-navy/30 shadow-sm hover:shadow-xl transition-all hover:-translate-y-1"
-              style={{ animationDelay: `${idx * 60}ms` }}
+              className="group relative bg-white rounded-sm overflow-hidden border border-moffat-line hover:shadow-2xl transition-all hover:-translate-y-1.5"
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="relative aspect-[5/4] overflow-hidden bg-moffat-navy">
                 <img
                   src={s.image}
                   alt={s.name}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-moffat-navy/70 via-transparent to-transparent" />
-                <span className="absolute top-3 left-3 inline-flex items-center bg-moffat-red text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-              </div>
-              <div className="p-5 md:p-6">
-                <h3 className="font-display text-xl font-extrabold text-moffat-navy">
+                <div className="absolute inset-0 bg-gradient-to-t from-moffat-navy/70 via-moffat-navy/10 to-transparent" />
+                <div className="absolute top-4 left-4">
+                  <span className="font-display text-white text-xs tracking-widest bg-moffat-red px-2.5 py-1 rounded-sm">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="absolute bottom-4 left-4 right-4 font-display text-2xl md:text-[26px] text-white uppercase leading-tight drop-shadow">
                   {s.name}
                 </h3>
-                <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+              </div>
+              <div className="p-5 md:p-6">
+                <p className="text-sm text-moffat-muted leading-relaxed">
                   {s.blurb}
                 </p>
                 <a
                   href="#quote"
                   data-testid={`service-card-cta-${s.key}`}
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-moffat-red group/cta"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-moffat-red uppercase tracking-wider group/cta"
                 >
-                  Get a free quote
+                  Free quote
                   <ArrowRight
                     size={16}
                     className="transition-transform group-hover/cta:translate-x-1"
@@ -85,18 +80,22 @@ export default function Services() {
           ))}
         </div>
 
-        <div className="mt-10 bg-moffat-navy text-white rounded-2xl p-6 md:p-8">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/70">
-            We also offer
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {FULL_LIST.map((item) => (
-              <span
-                key={item}
-                className="bg-white/10 hover:bg-white/15 border border-white/15 rounded-full px-3 py-1.5 text-sm font-medium transition-colors"
-              >
-                {item}
-              </span>
+        {/* Extra services as checklist */}
+        <div className="mt-10 bg-moffat-navy text-white rounded-sm p-6 md:p-8 border-l-4 border-moffat-red">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <p className="font-display text-lg md:text-xl uppercase">
+              We also handle
+            </p>
+            <p className="text-xs text-white/60 font-semibold uppercase tracking-widest">
+              Domestic · Commercial · Landlords
+            </p>
+          </div>
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            {EXTRA_SERVICES.map((item) => (
+              <div key={item} className="flex items-center gap-2 text-sm">
+                <Check size={14} strokeWidth={3} className="text-moffat-red flex-shrink-0" />
+                <span className="font-medium">{item}</span>
+              </div>
             ))}
           </div>
         </div>

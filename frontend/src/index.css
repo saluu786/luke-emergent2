@@ -3,16 +3,17 @@
 @tailwind utilities;
 
 :root {
-    --moffat-navy: #0f265c;
-    --moffat-navy-deep: #0a193d;
+    --moffat-navy: #0d1f4e;
+    --moffat-navy-deep: #07142f;
     --moffat-red: #e51c24;
-    --moffat-red-deep: #b9131a;
-    --moffat-bg: #fafafa;
-    --moffat-surface: #ffffff;
-    --moffat-surface-alt: #f3f4f6;
-    --moffat-text: #111827;
-    --moffat-muted: #4b5563;
-    --moffat-border: #e5e7eb;
+    --moffat-red-deep: #b41319;
+    --moffat-cream: #f5efe4;
+    --moffat-cream-deep: #ece3cf;
+    --moffat-charcoal: #0f1117;
+    --moffat-paper: #fbfaf7;
+    --moffat-line: #e6dfd0;
+    --moffat-text: #1b1d24;
+    --moffat-muted: #5a5e6a;
     --moffat-whatsapp: #25d366;
 }
 
@@ -24,34 +25,39 @@ body,
 
 body {
     margin: 0;
-    background-color: var(--moffat-bg);
+    background-color: var(--moffat-paper);
     color: var(--moffat-text);
-    font-family:
-        "Figtree", "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, "Helvetica Neue", sans-serif;
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
 }
 
 .font-display {
-    font-family:
-        "Cabinet Grotesk", "Satoshi", "Figtree", -apple-system,
-        BlinkMacSystemFont, sans-serif;
+    font-family: "Archivo Black", "Bricolage Grotesque", sans-serif;
+    letter-spacing: -0.015em;
+    line-height: 0.95;
+}
+
+.font-bricolage {
+    font-family: "Bricolage Grotesque", sans-serif;
     letter-spacing: -0.02em;
 }
 
-.font-body {
-    font-family: "Figtree", "Satoshi", sans-serif;
+.font-script {
+    font-family: "Caveat", "Brush Script MT", cursive;
 }
 
-/* Selection */
+.font-body {
+    font-family: "DM Sans", sans-serif;
+}
+
 ::selection {
     background: var(--moffat-red);
     color: #fff;
 }
 
-/* Subtle scrollbar */
 ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -64,29 +70,28 @@ body {
     background: #94a3b8;
 }
 
-/* Shadcn variables (light theme tuned to brand) */
 @layer base {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 222 47% 11%;
+        --background: 36 36% 96%;
+        --foreground: 224 18% 12%;
         --card: 0 0% 100%;
-        --card-foreground: 222 47% 11%;
+        --card-foreground: 224 18% 12%;
         --popover: 0 0% 100%;
-        --popover-foreground: 222 47% 11%;
-        --primary: 222 71% 21%;
+        --popover-foreground: 224 18% 12%;
+        --primary: 226 71% 18%;
         --primary-foreground: 0 0% 100%;
-        --secondary: 220 14% 96%;
-        --secondary-foreground: 222 47% 11%;
-        --muted: 220 14% 96%;
-        --muted-foreground: 220 9% 35%;
-        --accent: 220 14% 96%;
-        --accent-foreground: 222 47% 11%;
+        --secondary: 36 36% 90%;
+        --secondary-foreground: 226 71% 18%;
+        --muted: 36 32% 92%;
+        --muted-foreground: 226 10% 36%;
+        --accent: 36 36% 90%;
+        --accent-foreground: 226 71% 18%;
         --destructive: 357 78% 50%;
         --destructive-foreground: 0 0% 100%;
-        --border: 220 13% 91%;
-        --input: 220 13% 91%;
-        --ring: 222 71% 21%;
-        --radius: 0.6rem;
+        --border: 36 22% 86%;
+        --input: 36 22% 86%;
+        --ring: 226 71% 18%;
+        --radius: 0.4rem;
     }
 }
 
@@ -99,7 +104,6 @@ body {
     }
 }
 
-/* Hide debug wrapper marker */
 @layer base {
     [data-debug-wrapper="true"] {
         display: contents !important;
@@ -110,7 +114,7 @@ body {
 @keyframes float-up {
     0% {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(18px);
     }
     100% {
         opacity: 1;
@@ -121,52 +125,61 @@ body {
     animation: float-up 0.7s ease-out both;
 }
 
-@keyframes pulse-ring {
+@keyframes marquee {
     0% {
-        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
-    }
-    70% {
-        box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+        transform: translateX(0);
     }
     100% {
-        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        transform: translateX(-50%);
     }
 }
-.pulse-whatsapp {
-    animation: pulse-ring 2.2s cubic-bezier(0.66, 0, 0, 1) infinite;
+.animate-marquee {
+    animation: marquee 28s linear infinite;
 }
 
-/* Diagonal accent stripe */
-.brand-stripe {
-    background-image: linear-gradient(
+/* Paint brush stroke underline */
+.brush-underline {
+    background-image: linear-gradient(180deg, transparent 60%, var(--moffat-red) 60%, var(--moffat-red) 92%, transparent 92%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding: 0 0.18em;
+}
+
+/* Diagonal stripe block */
+.stripe-block {
+    background: repeating-linear-gradient(
         135deg,
-        var(--moffat-navy) 0%,
-        var(--moffat-navy) 50%,
-        var(--moffat-red) 50%,
-        var(--moffat-red) 100%
+        var(--moffat-navy),
+        var(--moffat-navy) 14px,
+        var(--moffat-navy-deep) 14px,
+        var(--moffat-navy-deep) 28px
     );
 }
 
 /* Section padding helpers */
 .section-pad {
-    padding-top: 3.5rem;
-    padding-bottom: 3.5rem;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
 }
 @media (min-width: 768px) {
     .section-pad {
-        padding-top: 5.5rem;
-        padding-bottom: 5.5rem;
+        padding-top: 6rem;
+        padding-bottom: 6rem;
     }
 }
 
-/* Mobile bottom bar safe area */
 .safe-bottom {
     padding-bottom: calc(env(safe-area-inset-bottom, 0px));
 }
 
-/* Add bottom padding to body content on mobile so sticky bar doesn't cover */
 @media (max-width: 767px) {
     body {
         padding-bottom: 76px;
     }
+}
+
+/* Big display headline shadow stroke */
+.headline-stroke {
+    -webkit-text-stroke: 1.5px var(--moffat-navy);
+    color: transparent;
 }

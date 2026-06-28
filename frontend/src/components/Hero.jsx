@@ -1,177 +1,194 @@
 import React from "react";
-import { Phone, MessageCircle, Star, MapPin, ShieldCheck } from "lucide-react";
-import { SITE } from "../site.config";
+import { Phone, MessageCircle, Star, ShieldCheck, ArrowRight } from "lucide-react";
+import { SITE, BRAND_POSTERS } from "../site.config";
+
+const TRUST_BADGES = [
+  "Free Measure & Quote",
+  "Fully Insured",
+  "20+ Years",
+  "Domestic & Commercial",
+];
 
 export default function Hero() {
   return (
     <section
       id="top"
       data-testid="hero-section"
-      className="relative overflow-hidden bg-moffat-navy text-white"
+      className="relative bg-moffat-cream overflow-hidden"
     >
-      {/* Background image with overlay */}
-      <div className="absolute inset-0">
-        <img
-          src="https://images.unsplash.com/photo-1769736436809-eab3de70b175"
-          alt="Beautiful herringbone LVT flooring"
-          className="h-full w-full object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-moffat-navyDeep via-moffat-navy/95 to-moffat-navy/80" />
-        {/* Diagonal red accent */}
-        <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-moffat-red/30 blur-3xl" />
-        <div className="absolute -left-24 -bottom-24 h-72 w-72 rounded-full bg-moffat-red/20 blur-3xl" />
-      </div>
+      {/* Decorative diagonal accents */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 right-0 w-40 md:w-60 h-full bg-moffat-red rotate-[10deg] origin-top-right translate-x-1/4 -translate-y-10 opacity-95"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute top-0 right-20 md:right-40 w-6 md:w-10 h-full bg-moffat-navy rotate-[10deg] origin-top-right translate-x-1/4 -translate-y-10"
+      />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 md:pt-20 md:pb-24">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          {/* Left content */}
-          <div className="animate-float-up">
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-wider mb-5">
-              <MapPin size={14} strokeWidth={2.5} />
-              <span>Covering {SITE.coverage}</span>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 md:pt-20 md:pb-24">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left: Text */}
+          <div className="lg:col-span-7 animate-float-up">
+            <div className="inline-flex items-center gap-2 bg-moffat-navy text-white rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] mb-6">
+              <span className="h-2 w-2 rounded-full bg-moffat-red" />
+              Carpet & Lino Fitted by A.Moffat
             </div>
 
             <h1
               data-testid="hero-headline"
-              className="font-display text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight"
+              className="font-display text-[40px] xs:text-5xl sm:text-6xl lg:text-[88px] text-moffat-charcoal uppercase"
             >
-              Quality Flooring{" "}
-              <span className="relative inline-block">
-                <span className="relative z-10 text-white">Fitted To</span>
-                <span className="absolute -inset-x-2 inset-y-1 bg-moffat-red/0 -z-10" />
+              Quality<br />
+              Flooring{" "}
+              <span className="font-script text-moffat-red lowercase normal-case tracking-normal text-[58px] sm:text-7xl lg:text-[110px] leading-none align-middle">
+                fitted to
               </span>{" "}
-              <span className="text-moffat-red">Perfection.</span>
+              <span className="relative inline-block">
+                <span className="brush-underline text-moffat-navy">PERFECTION.</span>
+              </span>
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg text-white/85 max-w-xl leading-relaxed">
-              Carpets, Lino, Vinyl, LVT, stair runners and complete subfloor
+            <p className="mt-7 text-base md:text-lg text-moffat-muted max-w-xl leading-relaxed">
+              Carpets, Lino, Vinyl, LVT, stair runners and full subfloor
               preparation — supplied and expertly fitted by a trusted local
-              specialist with over <strong>20 years' experience</strong>.
+              specialist with over <strong className="text-moffat-navy">20 years' experience</strong>.
+              Proudly covering County Durham & the North East.
             </p>
 
             {/* Trust pills */}
             <div className="mt-6 flex flex-wrap gap-2">
-              {[
-                "Free Measure & Quote",
-                "Fully Insured",
-                "Domestic & Commercial",
-                "Landlord Specialists",
-              ].map((b) => (
+              {TRUST_BADGES.map((b) => (
                 <span
                   key={b}
-                  className="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-full px-3 py-1.5 text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 bg-white border border-moffat-line rounded-full px-3 py-1.5 text-xs font-bold text-moffat-navy"
                 >
-                  <ShieldCheck size={12} strokeWidth={2.8} />
+                  <ShieldCheck size={12} strokeWidth={3} className="text-moffat-red" />
                   {b}
                 </span>
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <a
                 data-testid="hero-quote-cta"
                 href="#quote"
-                className="inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-base px-6 py-4 rounded-md shadow-lg shadow-moffat-red/30 transition-all hover:-translate-y-0.5 w-full sm:w-auto"
+                className="group inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-base px-7 py-4 rounded-sm shadow-lg shadow-moffat-red/25 transition-all hover:-translate-y-0.5"
               >
-                Get My Free Quote
+                GET MY FREE QUOTE
+                <ArrowRight size={18} strokeWidth={2.5} className="transition-transform group-hover:translate-x-1" />
               </a>
               <a
                 data-testid="hero-whatsapp-cta"
                 href={SITE.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-white text-moffat-navy hover:bg-gray-100 font-bold text-base px-6 py-4 rounded-md shadow-lg transition-all hover:-translate-y-0.5 w-full sm:w-auto"
-                style={{ color: "#0f265c" }}
+                className="inline-flex items-center justify-center gap-2 text-white font-bold text-base px-7 py-4 rounded-sm shadow-md transition-all hover:-translate-y-0.5"
+                style={{ backgroundColor: "#25d366" }}
               >
                 <MessageCircle size={18} strokeWidth={2.5} />
                 WhatsApp {SITE.phone}
               </a>
             </div>
 
-            <div className="mt-6 flex items-center gap-3 text-white/80">
-              <div className="flex items-center gap-0.5 text-yellow-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={16} fill="currentColor" strokeWidth={0} />
-                ))}
-              </div>
-              <span className="text-sm font-medium">
-                Reviewed on Google & Facebook
-              </span>
-            </div>
-          </div>
-
-          {/* Right visual card */}
-          <div className="relative hidden lg:block">
-            <div className="relative bg-white/5 backdrop-blur-xl border border-white/15 rounded-2xl p-6 shadow-2xl">
-              <img
-                src={SITE.logoUrl}
-                alt="Brand logo"
-                className="mx-auto h-28 w-28 rounded-full bg-white p-1"
-              />
-              <p className="mt-5 text-center font-display text-2xl font-extrabold">
-                {SITE.microTagline}
-              </p>
-              <div className="mt-6 grid grid-cols-2 gap-3">
-                <div className="bg-white/10 rounded-lg p-4 border border-white/10">
-                  <p className="text-3xl font-display font-black text-white">
-                    20+
-                  </p>
-                  <p className="text-xs font-semibold text-white/70 uppercase tracking-wider mt-1">
-                    Years experience
-                  </p>
+            <div className="mt-7 flex items-center gap-4 flex-wrap">
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-0.5 text-yellow-500">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={18} fill="currentColor" strokeWidth={0} />
+                  ))}
                 </div>
-                <div className="bg-white/10 rounded-lg p-4 border border-white/10">
-                  <p className="text-3xl font-display font-black text-white">
-                    £0
-                  </p>
-                  <p className="text-xs font-semibold text-white/70 uppercase tracking-wider mt-1">
-                    Free measure & quote
-                  </p>
-                </div>
-                <div className="bg-white/10 rounded-lg p-4 border border-white/10">
-                  <p className="text-3xl font-display font-black text-white">
-                    15+
-                  </p>
-                  <p className="text-xs font-semibold text-white/70 uppercase tracking-wider mt-1">
-                    Towns covered
-                  </p>
-                </div>
-                <div className="bg-white/10 rounded-lg p-4 border border-white/10">
-                  <p className="text-3xl font-display font-black text-white">
-                    5★
-                  </p>
-                  <p className="text-xs font-semibold text-white/70 uppercase tracking-wider mt-1">
-                    Customer rated
-                  </p>
-                </div>
+                <span className="text-sm font-semibold text-moffat-text">
+                  5★ on Google & Facebook
+                </span>
               </div>
               <a
                 href={`tel:${SITE.phoneTel}`}
-                data-testid="hero-card-call"
-                className="mt-5 w-full inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold py-3 rounded-md"
+                data-testid="hero-call-link"
+                className="inline-flex items-center gap-2 text-moffat-navy font-bold text-sm hover:text-moffat-red transition-colors"
               >
-                <Phone size={16} strokeWidth={2.5} />
-                Call {SITE.phone}
+                <Phone size={14} strokeWidth={2.8} />
+                or call {SITE.phone}
               </a>
             </div>
-            {/* Decorative floating accent */}
-            <div className="absolute -z-10 top-4 -right-4 h-full w-full rounded-2xl bg-moffat-red/20 blur-2xl" />
+          </div>
+
+          {/* Right: Visual stack */}
+          <div className="lg:col-span-5 relative">
+            <div className="relative aspect-[4/5] w-full max-w-md mx-auto lg:max-w-none">
+              {/* Background image - user's actual marketing banner */}
+              <div className="absolute inset-0 rounded-md overflow-hidden border-4 border-white shadow-2xl bg-moffat-navy">
+                <img
+                  src="https://images.unsplash.com/photo-1769736436809-eab3de70b175?auto=format&fit=crop&w=1400&q=80"
+                  alt="Beautiful fitted herringbone LVT flooring"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-moffat-navyDeep/70 via-transparent to-transparent" />
+              </div>
+
+              {/* Logo badge */}
+              <div className="absolute -top-5 -left-5 md:-left-8 h-24 w-24 md:h-32 md:w-32 rounded-full bg-white shadow-xl p-1.5 border-4 border-moffat-cream z-10">
+                <img
+                  src={SITE.logoUrl}
+                  alt="Logo"
+                  className="h-full w-full object-contain rounded-full"
+                />
+              </div>
+
+              {/* Floating stat card */}
+              <div className="absolute -bottom-6 -right-3 md:-right-6 bg-white rounded-sm shadow-2xl p-4 md:p-5 border-l-4 border-moffat-red z-10">
+                <p className="font-display text-3xl md:text-4xl text-moffat-navy">
+                  20<span className="text-moffat-red">+</span>
+                </p>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-moffat-muted mt-1">
+                  Years of expert<br />flooring fitting
+                </p>
+              </div>
+
+              {/* Tagline ribbon */}
+              <div className="absolute bottom-5 left-5 right-5 md:left-6">
+                <p className="font-script text-3xl md:text-4xl text-white drop-shadow-lg">
+                  Built to last.
+                </p>
+              </div>
+
+              {/* Small thumbnail of brand poster */}
+              <div className="hidden md:block absolute -top-4 -right-4 w-32 h-32 lg:w-36 lg:h-36 rounded-sm overflow-hidden border-4 border-white shadow-xl bg-moffat-navy z-10">
+                <img
+                  src={BRAND_POSTERS.quote}
+                  alt="Free measure & quotation"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom diagonal divider */}
-      <svg
-        className="block w-full text-moffat-bg"
-        viewBox="0 0 1440 60"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M0,60 L1440,0 L1440,60 Z"
-          fill="currentColor"
-        />
-      </svg>
+      {/* Bottom marquee */}
+      <div className="relative bg-moffat-navy text-white py-3 overflow-hidden border-t-4 border-moffat-red">
+        <div className="flex whitespace-nowrap animate-marquee">
+          {[...Array(2)].map((_, k) => (
+            <div key={k} className="flex items-center shrink-0">
+              {[
+                "FREE MEASURE & QUOTE",
+                "QUALITY WORKMANSHIP",
+                "FULLY INSURED",
+                "OVER 20 YEARS EXPERIENCE",
+                "DOMESTIC & COMMERCIAL",
+                "LANDLORD SPECIALISTS",
+                "COMPETITIVE PRICES",
+                "COVERING COUNTY DURHAM",
+              ].map((t) => (
+                <span key={t} className="font-display text-sm md:text-base px-6 inline-flex items-center gap-6">
+                  {t}
+                  <span className="h-1.5 w-1.5 rounded-full bg-moffat-red" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

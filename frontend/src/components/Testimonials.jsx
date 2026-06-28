@@ -27,40 +27,43 @@ export default function Testimonials() {
     <section
       id="testimonials"
       data-testid="testimonials-section"
-      className="section-pad bg-white"
+      className="section-pad bg-moffat-cream relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-moffat-red">
-            What our customers say
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <p className="font-script text-3xl text-moffat-red leading-none">
+            What customers say
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-moffat-navy mt-2 tracking-tight">
-            Reliable, professional, recommended.
+          <h2 className="font-display text-4xl sm:text-5xl text-moffat-navy mt-3 uppercase">
+            Reliable.<br />Professional.<br />Recommended.
           </h2>
         </div>
 
-        <div className="mt-10 grid md:grid-cols-3 gap-5 md:gap-6">
+        <div className="grid md:grid-cols-3 gap-5 md:gap-6">
           {TESTIMONIALS.map((t, idx) => (
             <figure
               key={idx}
               data-testid={`testimonial-${idx}`}
-              className="relative bg-moffat-bg border border-gray-200 rounded-2xl p-6 md:p-7 hover:shadow-lg transition-shadow"
+              className="relative bg-white border border-moffat-line rounded-sm p-7 hover:shadow-xl transition-shadow"
             >
               <Quote
-                size={28}
-                className="text-moffat-red/30 absolute top-5 right-5"
+                size={42}
+                className="text-moffat-red/15 absolute top-4 right-4"
+                strokeWidth={1.5}
               />
               <div className="flex items-center gap-0.5 text-yellow-500">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={14} fill="currentColor" strokeWidth={0} />
+                  <Star key={i} size={16} fill="currentColor" strokeWidth={0} />
                 ))}
               </div>
-              <blockquote className="mt-4 text-gray-800 text-base leading-relaxed">
+              <blockquote className="mt-4 text-moffat-text text-[15px] leading-relaxed">
                 "{t.body}"
               </blockquote>
-              <figcaption className="mt-5 pt-4 border-t border-gray-200">
-                <p className="font-bold text-moffat-navy">{t.name}</p>
-                <p className="text-xs text-gray-500 font-semibold uppercase tracking-wider">
+              <figcaption className="mt-5 pt-4 border-t border-moffat-line">
+                <p className="font-display text-base text-moffat-navy">
+                  {t.name.toUpperCase()}
+                </p>
+                <p className="text-xs text-moffat-muted font-semibold uppercase tracking-widest mt-0.5">
                   {t.location}
                 </p>
               </figcaption>

@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer
       data-testid="site-footer"
-      className="bg-moffat-navyDeep text-white pt-14 pb-10"
+      className="bg-moffat-charcoal text-white pt-14 pb-10 border-t-4 border-moffat-red"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-12 gap-10">
@@ -17,11 +17,9 @@ export default function Footer() {
                 alt="A.Moffat Flooring logo"
                 className="h-14 w-14 rounded-full bg-white p-0.5"
               />
-              <div>
-                <p className="font-display font-extrabold text-lg">
-                  Carpet & Lino
-                </p>
-                <p className="text-xs font-semibold text-moffat-red tracking-wider uppercase">
+              <div className="leading-none">
+                <p className="font-display text-lg">CARPET & LINO</p>
+                <p className="text-xs font-bold text-moffat-red tracking-[0.18em] uppercase mt-1">
                   Fitted by A.Moffat
                 </p>
               </div>
@@ -38,7 +36,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="h-10 w-10 rounded-full bg-white/10 hover:bg-white/20 inline-flex items-center justify-center transition-colors"
+                className="h-10 w-10 rounded-sm bg-white/10 hover:bg-moffat-red inline-flex items-center justify-center transition-colors"
               >
                 <Facebook size={18} />
               </a>
@@ -48,7 +46,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Google reviews"
-                className="h-10 px-4 rounded-full bg-white/10 hover:bg-white/20 inline-flex items-center justify-center text-sm font-bold transition-colors"
+                className="h-10 px-4 rounded-sm bg-white/10 hover:bg-moffat-red inline-flex items-center justify-center text-sm font-bold transition-colors"
               >
                 Google Reviews ★
               </a>
@@ -56,10 +54,10 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-moffat-red">
+            <p className="font-script text-2xl text-moffat-red leading-none">
               Get in touch
             </p>
-            <ul className="mt-4 space-y-3 text-sm">
+            <ul className="mt-3 space-y-3 text-sm">
               <li>
                 <a
                   data-testid="footer-call"
@@ -78,14 +76,8 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-white/90 hover:text-white"
                 >
-                  <MessageCircle
-                    size={16}
-                    className="text-moffat-red"
-                    strokeWidth={2.5}
-                  />
-                  <span className="font-semibold">
-                    WhatsApp {SITE.phone}
-                  </span>
+                  <MessageCircle size={16} className="text-moffat-red" strokeWidth={2.5} />
+                  <span className="font-semibold">WhatsApp {SITE.phone}</span>
                 </a>
               </li>
               <li>
@@ -106,10 +98,10 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-moffat-red">
+            <p className="font-script text-2xl text-moffat-red leading-none">
               Areas covered
             </p>
-            <p className="mt-4 text-sm text-white/70 leading-relaxed">
+            <p className="mt-3 text-sm text-white/70 leading-relaxed">
               {TOWNS.join(" · ")} and surrounding areas.
             </p>
           </div>
@@ -117,11 +109,10 @@ export default function Footer() {
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <p className="text-xs text-white/60">
-            © {new Date().getFullYear()} Carpet & Lino Fitted by A.Moffat. All
-            rights reserved.
+            © {new Date().getFullYear()} Carpet & Lino Fitted by A.Moffat. All rights reserved.
           </p>
-          <p className="text-xs text-white/60 font-semibold tracking-wider uppercase">
-            Quality Work • Great Finish • Built To Last
+          <p className="font-display text-xs text-white/70 tracking-widest">
+            QUALITY WORK • GREAT FINISH • BUILT TO LAST
           </p>
         </div>
       </div>
