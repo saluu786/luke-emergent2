@@ -190,6 +190,19 @@ body {
     }
 }
 
+/* Leaflet tweaks */
+.leaflet-container {
+    background: #c8d4dc;
+    font-family: "DM Sans", sans-serif;
+}
+.leaflet-container a {
+    color: #0d1f4e;
+}
+.leaflet-control-attribution {
+    background: rgba(255, 255, 255, 0.85) !important;
+    font-size: 10px !important;
+}
+
 /* Big display headline shadow stroke */
 .headline-stroke {
     -webkit-text-stroke: 1.5px var(--moffat-navy);
