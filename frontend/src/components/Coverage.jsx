@@ -2,6 +2,12 @@ import React from "react";
 import { MapPin, Phone } from "lucide-react";
 import { TOWNS, SITE } from "../site.config";
 
+/* OpenStreetMap embed centered on Durham showing County Durham + surrounding North East.
+   marker pin at Durham city. */
+const OSM_BBOX = "-2.05,54.45,-0.95,55.10";
+const OSM_MARKER = "54.7753,-1.5849";
+const OSM_SRC = `https://www.openstreetmap.org/export/embed.html?bbox=${OSM_BBOX}&layer=mapnik&marker=${OSM_MARKER}`;
+
 export default function Coverage() {
   return (
     <section
@@ -25,13 +31,16 @@ export default function Coverage() {
               Areas we cover
             </p>
             <h2 className="font-display text-4xl sm:text-5xl mt-3 uppercase leading-[0.95]">
-              Proudly serving<br />
-              <span className="text-moffat-red">County Durham</span><br />
-              & the North East.
+              Proudly serving
+              <br />
+              <span className="text-moffat-red">County Durham</span>
+              <br />
+              &amp; the North East.
             </h2>
             <p className="mt-5 text-white/75 text-base leading-relaxed max-w-md">
-              Not sure if we cover your area? Just ask — we work right across
-              the region for homes, landlords and businesses.
+              Based in County Durham — we cover roughly a{" "}
+              <strong className="text-white">30 mile radius</strong> across the
+              North East for homes, landlords and businesses.
             </p>
             <a
               data-testid="coverage-cta"
@@ -43,7 +52,71 @@ export default function Coverage() {
             </a>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 space-y-5">
+            {/* Map card */}
+            <div
+              data-testid="coverage-map"
+              className="relative rounded-sm overflow-hidden border-2 border-white/15 shadow-2xl bg-white"
+            >
+              <div className="relative aspect-[16/10] w-full">
+                <iframe
+                  title="A.Moffat Flooring coverage area"
+                  src={OSM_SRC}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full"
+                  style={{ border: 0 }}
+                />
+                {/* Decorative coverage radius circle overlay */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                  style={{
+                    width: "62%",
+                    aspectRatio: "1 / 1",
+                    border: "3px dashed rgba(229, 28, 36, 0.85)",
+                    boxShadow:
+                      "0 0 0 9999px rgba(13, 31, 78, 0.25)",
+                  }}
+                />
+                {/* Centre pin */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
+                >
+                  <div className="bg-moffat-red text-white text-[10px] font-display tracking-widest px-2 py-0.5 rounded-sm shadow">
+                    DURHAM
+                  </div>
+                  <div className="w-3 h-3 bg-moffat-red rounded-full border-2 border-white shadow mt-0.5" />
+                </div>
+              </div>
+
+              {/* Legend */}
+              <div className="bg-white text-moffat-navy px-4 py-3 flex items-center justify-between gap-3 text-xs sm:text-sm">
+                <div className="flex items-center gap-2">
+                  <span className="inline-block h-3 w-3 rounded-full bg-moffat-red border-2 border-white shadow-sm" />
+                  <span className="font-bold">Base — Durham</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span
+                    className="inline-block h-3 w-5 border-t-2 border-dashed"
+                    style={{ borderColor: "rgba(229,28,36,0.85)" }}
+                  />
+                  <span className="font-semibold text-moffat-muted">
+                    ~30 mile coverage radius
+                  </span>
+                </div>
+                <a
+                  href="https://www.openstreetmap.org/?mlat=54.7753&mlon=-1.5849#map=9/54.78/-1.58"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden sm:inline-flex text-[11px] font-bold uppercase tracking-wider text-moffat-red hover:underline"
+                >
+                  Open full map →
+                </a>
+              </div>
+            </div>
+
+            {/* Towns grid */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {TOWNS.map((t) => (
                 <div
