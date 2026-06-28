@@ -18,6 +18,8 @@ export const SITE = {
     "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/qik9gvk3_Logo.png",
   qrUrl:
     "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/vs91kvt8_QRCode%20%281%29.png",
+  heroBannerUrl:
+    "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/q0ruqr7b_bcd403ad-01d4-4c2b-8327-820810b94887.png",
 };
 
 // User's branded marketing posters (kept for Gallery + accents)
