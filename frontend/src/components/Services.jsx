@@ -50,11 +50,6 @@ export default function Services() {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="absolute top-3 left-3">
-                  <span className="font-display text-white text-[11px] tracking-widest bg-moffat-red px-2 py-0.5 rounded-sm">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                </div>
               </div>
               <div className="p-5 md:p-6">
                 <h3 className="font-display text-lg md:text-xl text-moffat-navy uppercase leading-tight">
