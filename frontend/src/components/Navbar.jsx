@@ -4,6 +4,7 @@ import { SITE } from "../site.config";
 
 const NAV_LINKS = [
   { label: "Services", href: "#services" },
+  { label: "Gallery", href: "#gallery" },
   { label: "About", href: "#about" },
   { label: "Areas", href: "#coverage" },
   { label: "Why Us", href: "#why" },
