@@ -13,6 +13,7 @@ import Coverage from "@/components/Coverage";
 import QuoteForm from "@/components/QuoteForm";
 import Footer from "@/components/Footer";
 import StickyBottomBar from "@/components/StickyBottomBar";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 function HomePage() {
   return (
@@ -30,6 +31,7 @@ function HomePage() {
       </main>
       <Footer />
       <StickyBottomBar />
+      <FloatingWhatsApp />
     </div>
   );
 }

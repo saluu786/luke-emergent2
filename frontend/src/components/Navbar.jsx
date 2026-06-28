@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Phone, Menu, X, MessageCircle } from "lucide-react";
+import { Phone, Menu, X } from "lucide-react";
 import { SITE } from "../site.config";
+import WhatsAppButton from "./WhatsAppButton";
 
 const NAV_LINKS = [
   { label: "Services", href: "#services" },
@@ -111,24 +112,17 @@ export default function Navbar() {
                 {l.label}
               </a>
             ))}
-            <div className="grid grid-cols-2 gap-2 mt-3">
-              <a
-                href={SITE.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={close}
-                data-testid="mobile-nav-whatsapp"
-                className="inline-flex items-center justify-center gap-2 text-white font-bold px-4 py-3 rounded-sm"
-                style={{ backgroundColor: "#25d366" }}
-              >
-                <MessageCircle size={16} strokeWidth={2.8} />
-                WhatsApp
-              </a>
+            <div className="grid grid-cols-2 gap-2 mt-3 items-center">
+              <WhatsAppButton
+                variant="inline"
+                testId="mobile-nav-whatsapp"
+                className="w-full"
+              />
               <a
                 data-testid="mobile-nav-quote-cta"
                 href="#quote"
                 onClick={close}
-                className="inline-flex items-center justify-center gap-2 bg-moffat-red text-white font-bold px-4 py-3 rounded-sm"
+                className="inline-flex items-center justify-center gap-2 bg-moffat-red text-white font-bold px-4 py-3 rounded-sm h-12"
               >
                 FREE QUOTE
               </a>

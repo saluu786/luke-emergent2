@@ -1,5 +1,5 @@
 import React from "react";
-import { Phone, Mail, MapPin, MessageCircle, Facebook } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook } from "lucide-react";
 import { SITE, TOWNS } from "../site.config";
 
 export default function Footer() {
@@ -76,7 +76,11 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-white/90 hover:text-white"
                 >
-                  <MessageCircle size={16} className="text-moffat-red" strokeWidth={2.5} />
+                  <img
+                    src={SITE.whatsappButtonImg}
+                    alt="WhatsApp"
+                    className="h-5 w-auto rounded-full flex-shrink-0"
+                  />
                   <span className="font-semibold">WhatsApp {SITE.phone}</span>
                 </a>
               </li>

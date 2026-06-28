@@ -8,7 +8,10 @@ export const SITE = {
   phoneIntl: "447956115049",
   phoneTel: "+447956115049",
   email: "adammoffat1605@icloud.com",
-  whatsappUrl: "https://wa.me/447956115049",
+  whatsappUrl:
+    "https://wa.me/447956115049?text=Hello!%20Anyone%20available%20to%20help%20%3F%20",
+  whatsappButtonImg:
+    "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/ut4jhwrn_WhatsAppButtonGreenSmall.png",
   facebookUrl: "https://www.facebook.com/share/1E5TZoRRbX/?mibextid=wwXIfr",
   googleUrl: "https://share.google/WBuNSVH01vWGEtnRJ",
   coverage: "County Durham & the North East",

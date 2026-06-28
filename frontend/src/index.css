@@ -183,3 +183,18 @@ body {
     -webkit-text-stroke: 1.5px var(--moffat-navy);
     color: transparent;
 }
+
+@keyframes pulse-ring {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+.pulse-whatsapp {
+    animation: pulse-ring 2.4s cubic-bezier(0.66, 0, 0, 1) infinite;
+}

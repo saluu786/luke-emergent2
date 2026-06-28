@@ -4,12 +4,12 @@ import { toast } from "sonner";
 import {
   Phone,
   Mail,
-  MessageCircle,
   Loader2,
   Check,
   MapPin,
 } from "lucide-react";
 import { SITE } from "../site.config";
+import WhatsAppButton from "./WhatsAppButton";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -98,14 +98,13 @@ export default function QuoteForm() {
                 href={SITE.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 bg-white border border-moffat-line hover:border-moffat-whatsapp rounded-sm p-4 transition-all hover:-translate-y-0.5 hover:shadow-md group"
+                className="flex items-center gap-4 bg-white border border-moffat-line hover:border-moffat-whatsapp rounded-sm p-3 transition-all hover:-translate-y-0.5 hover:shadow-md group"
               >
-                <span
-                  className="h-11 w-11 rounded-sm flex items-center justify-center text-white"
-                  style={{ backgroundColor: "#25d366" }}
-                >
-                  <MessageCircle size={20} strokeWidth={2.5} />
-                </span>
+                <img
+                  src={SITE.whatsappButtonImg}
+                  alt="Chat on WhatsApp"
+                  className="h-11 w-auto rounded-full flex-shrink-0"
+                />
                 <div className="flex-1">
                   <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
                     WhatsApp
@@ -200,17 +199,9 @@ export default function QuoteForm() {
                     We've received your request and will be in touch shortly to
                     arrange your free measure & quotation.
                   </p>
-                  <a
-                    data-testid="quote-success-whatsapp"
-                    href={SITE.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center gap-2 text-white font-bold px-6 py-3 rounded-sm"
-                    style={{ backgroundColor: "#25d366" }}
-                  >
-                    <MessageCircle size={18} strokeWidth={2.5} />
-                    WhatsApp us now
-                  </a>
+                  <div className="mt-5 flex justify-center">
+                    <WhatsAppButton variant="hero" testId="quote-success-whatsapp" />
+                  </div>
                 </div>
               ) : (
                 <form data-testid="quote-form" onSubmit={onSubmit} className="space-y-4">

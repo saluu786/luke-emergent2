@@ -1,6 +1,7 @@
 import React from "react";
-import { Phone, MessageCircle, Star, ShieldCheck, ArrowRight } from "lucide-react";
+import { Phone, Star, ShieldCheck, ArrowRight } from "lucide-react";
 import { SITE, BRAND_POSTERS } from "../site.config";
+import WhatsAppButton from "./WhatsAppButton";
 
 const TRUST_BADGES = [
   "Free Measure & Quote",
@@ -78,17 +79,10 @@ export default function Hero() {
                 GET MY FREE QUOTE
                 <ArrowRight size={18} strokeWidth={2.5} className="transition-transform group-hover:translate-x-1" />
               </a>
-              <a
-                data-testid="hero-whatsapp-cta"
-                href={SITE.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 text-white font-bold text-base px-7 py-4 rounded-sm shadow-md transition-all hover:-translate-y-0.5"
-                style={{ backgroundColor: "#25d366" }}
-              >
-                <MessageCircle size={18} strokeWidth={2.5} />
-                WhatsApp {SITE.phone}
-              </a>
+              <WhatsAppButton
+                variant="hero"
+                testId="hero-whatsapp-cta"
+              />
             </div>
 
             <div className="mt-7 flex items-center gap-4 flex-wrap">
