@@ -6,7 +6,6 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Services from "@/components/Services";
-import Gallery from "@/components/Gallery";
 import About from "@/components/About";
 import Testimonials from "@/components/Testimonials";
 import Coverage from "@/components/Coverage";
@@ -23,7 +22,6 @@ function HomePage() {
         <Hero />
         <WhyChooseUs />
         <Services />
-        <Gallery />
         <About />
         <Testimonials />
         <Coverage />

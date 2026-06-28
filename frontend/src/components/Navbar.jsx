@@ -5,7 +5,6 @@ import WhatsAppButton from "./WhatsAppButton";
 
 const NAV_LINKS = [
   { label: "Services", href: "#services" },
-  { label: "Gallery", href: "#gallery" },
   { label: "About", href: "#about" },
   { label: "Areas", href: "#coverage" },
   { label: "Quote", href: "#quote" },
