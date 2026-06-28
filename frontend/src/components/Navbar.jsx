@@ -75,13 +75,6 @@ export default function Navbar() {
             <Phone size={14} strokeWidth={2.8} />
             CALL US TODAY
           </a>
-          <a
-            data-testid="navbar-quote-cta"
-            href="#quote"
-            className="inline-flex items-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-sm px-5 py-2.5 rounded-sm shadow-sm transition-all hover:-translate-y-0.5"
-          >
-            FREE QUOTE
-          </a>
         </div>
 
         <button

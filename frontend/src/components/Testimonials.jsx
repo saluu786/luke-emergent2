@@ -142,6 +142,11 @@ export default function Testimonials() {
           <h2 className="font-display text-4xl sm:text-5xl text-moffat-navy mt-3 uppercase">
             Reliable.<br />Professional.<br />Recommended.
           </h2>
+          <div className="mt-6 flex items-center justify-center gap-1.5 text-yellow-500">
+            {[...Array(5)].map((_, i) => (
+              <Star key={i} size={44} fill="currentColor" strokeWidth={0} className="drop-shadow-sm" />
+            ))}
+          </div>
         </div>
       </div>
 
