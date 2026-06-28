@@ -1,0 +1,120 @@
+{
+  "theme": "light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) - Modified for Local Trade Authority",
+  "design_philosophy": "A bold, trustworthy, tradesman identity that prioritizes mobile conversion. High contrast sections, massive clear CTAs, and frictionless lead generation.",
+  "colors": {
+    "primary": "#0f265c",
+    "primary_hover": "#0a193d",
+    "secondary": "#e51c24",
+    "secondary_hover": "#b9131a",
+    "background": "#FAFAFA",
+    "surface": "#FFFFFF",
+    "surface_alt": "#F3F4F6",
+    "text_main": "#111827",
+    "text_muted": "#4B5563",
+    "text_inverse": "#FFFFFF",
+    "border": "#E5E7EB"
+  },
+  "typography": {
+    "headings_font": "Cabinet Grotesk",
+    "headings_weight": "800",
+    "body_font": "Figtree",
+    "body_weight": "400",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl font-black tracking-tighter leading-tight text-primary",
+      "h2": "text-2xl sm:text-3xl font-bold tracking-tight text-primary",
+      "h3": "text-xl sm:text-2xl font-bold text-gray-900",
+      "body": "text-base leading-relaxed text-gray-600",
+      "small_label": "text-xs font-bold uppercase tracking-[0.1em] text-secondary"
+    }
+  },
+  "layout": {
+    "strategy": "Mobile-first, conversion-focused landing page.",
+    "spacing_scale": "p-4, p-6, p-8, p-12 for vertical rhythms",
+    "grid_patterns": {
+      "services_grid": "grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6",
+      "badges_grid": "grid-cols-2 md:grid-cols-4 gap-4"
+    }
+  },
+  "components": {
+    "hero": {
+      "type": "overlay_image",
+      "instructions": "Use user-provided banner or high-quality living room image as background. Apply a heavy bg-primary/80 overlay for absolute text clarity. Center align content on mobile."
+    },
+    "buttons": {
+      "primary": "bg-secondary text-white hover:bg-secondary_hover rounded-md px-6 py-4 font-bold w-full text-center shadow-lg transition-transform hover:-translate-y-1",
+      "outline": "border-2 border-primary text-primary hover:bg-primary/5 rounded-md px-6 py-4 font-bold w-full text-center"
+    },
+    "cards": {
+      "service_card": "bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow",
+      "feature_badge": "flex flex-col items-center p-4 bg-white border border-gray-100 rounded-lg shadow-sm text-center"
+    },
+    "sticky_bottom_bar": {
+      "instructions": "CRITICAL: Implement a fixed z-50 bottom bar visible only on mobile screens (sm:hidden). Must contain 3 evenly spaced buttons: Phone (Tel), WhatsApp, Email. Use highly visible background (white) with border-t."
+    }
+  },
+  "media": {
+    "logos": [
+      {
+        "url": "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/qik9gvk3_Logo.png",
+        "category": "Main Brand Logo",
+        "description": "Circular logo with house silhouette and carpet roll, red/blue/black/white."
+      }
+    ],
+    "user_assets": [
+      {
+        "url": "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/fnloyblz_cover%20best.png",
+        "category": "Hero Banner Alternative",
+        "description": "Existing marketing aesthetic cover showing vans and branding."
+      },
+      {
+        "url": "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/fjekftos_Qote.png",
+        "category": "Free Quote Graphic",
+        "description": "Graphic promoting free quotes."
+      },
+      {
+        "url": "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/3pvmxa0b_Company.png",
+        "category": "About/Service Reference",
+        "description": "Company service aesthetic."
+      },
+      {
+        "url": "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/vs91kvt8_QRCode%20%281%29.png",
+        "category": "WhatsApp QR Code",
+        "description": "QR code to be displayed on desktop view for easy mobile scanning."
+      }
+    ],
+    "stock_images": [
+      {
+        "url": "https://images.pexels.com/photos/35964344/pexels-photo-35964344.jpeg",
+        "category": "Carpets / Living Room",
+        "description": "Modern blue sofa corner on textured woven carpet. Good for Carpet service card."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1769736436809-eab3de70b175",
+        "category": "LVT / Vinyl",
+        "description": "Modern living room with herringbone wood LVT floor."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1631247869033-a8b88c0be391",
+        "category": "Commercial Flooring",
+        "description": "Office hallway with robust wooden flooring."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1588606805498-5c212783a722",
+        "category": "Safety / Lino Flooring",
+        "description": "Black and white floor tiles."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Prioritize mobile responsiveness above all else. Use 'md:' and 'lg:' prefixes strictly for larger screens. Start with mobile base classes.",
+    "Implement the 'Sticky Bottom Bar' for mobile screens containing Call, WhatsApp, and Email quick actions. This is a conversion multiplier.",
+    "The Hero section must feature the headline 'Quality Flooring Fitted To Perfection' and a clear, high-contrast CTA to get a Free Quote.",
+    "Ensure all interactive elements (buttons, form inputs, links) have a 'data-testid' attribute using kebab-case and role-based naming (e.g., data-testid='whatsapp-contact-button').",
+    "Use Phosphor Icons or Lucide-React for clear, professional iconography (e.g., checkmarks, phone, WhatsApp, email, map pin).",
+    "Structure the page: Hero -> Social Proof Badges (20+ Years, Fully Insured) -> Services Grid -> About/Who We Work With -> Areas Covered -> Contact Form & Desktop QR Code -> Footer.",
+    "Use the exact contact details provided: adammoffat1605@icloud.com and 07956 115049.",
+    "Do NOT use pure #000000 black. Use the Tailwind gray-900 or the deep navy primary color (#0f265c) for dark elements.",
+    "Ensure the contact form uses accessible Shadcn/UI inputs and clearly submits to the provided email, or uses a mailto/whatsapp fallback if a backend is not strictly required."
+  ]
+}
