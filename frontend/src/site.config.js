@@ -8,6 +8,8 @@ export const SITE = {
   phoneIntl: "447956115049",
   phoneTel: "+447956115049",
   email: "adammoffat1605@icloud.com",
+  website: "floorsbyamoffat.co.uk",
+  websiteUrl: "https://floorsbyamoffat.co.uk",
   whatsappUrl: "https://wa.me/447956115049",
   whatsappButtonImg:
     "https://customer-assets.emergentagent.com/job_flooring-mobile/artifacts/ut4jhwrn_WhatsAppButtonGreenSmall.png",

@@ -1,5 +1,5 @@
 import React from "react";
-import { Phone, Mail, MapPin, Facebook } from "lucide-react";
+import { Phone, Mail, MapPin, Globe, Facebook } from "lucide-react";
 import { SITE, TOWNS } from "../site.config";
 
 /* Brand-coloured social icon row */
@@ -225,6 +225,22 @@ export default function Footer() {
                   strokeWidth={2.5}
                 />
                 <span className="font-semibold">{SITE.coverage}</span>
+              </li>
+              <li>
+                <a
+                  data-testid="footer-website"
+                  href={SITE.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-white/90 hover:text-white"
+                >
+                  <Globe
+                    size={16}
+                    className="text-moffat-red"
+                    strokeWidth={2.5}
+                  />
+                  <span className="font-semibold">{SITE.website}</span>
+                </a>
               </li>
             </ul>
           </div>
