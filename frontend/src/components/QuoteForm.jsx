@@ -73,136 +73,44 @@ export default function QuoteForm() {
       data-testid="quote-section"
       className="section-pad bg-moffat-paper"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left: Contact + QR */}
-          <aside className="lg:col-span-5 space-y-5">
-            <div>
-              <p className="font-script text-3xl text-moffat-red leading-none">
-                Get in touch
-              </p>
-              <h2 className="font-display text-4xl sm:text-5xl text-moffat-navy mt-3 uppercase leading-[0.95]">
-                Free measure<br />
-                &amp; quotation.<br />
-                <span className="text-moffat-red">No obligation.</span>
-              </h2>
-              <p className="mt-4 text-moffat-muted text-base">
-                Fill the form and we'll be in touch — or message us straight on
-                WhatsApp for the fastest reply.
-              </p>
-            </div>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Heading */}
+        <div className="text-center max-w-2xl mx-auto mb-8 md:mb-10">
+          <p className="font-script text-3xl text-moffat-red leading-none">
+            Get in touch
+          </p>
+          <h2 className="font-display text-4xl sm:text-5xl text-moffat-navy mt-3 uppercase leading-[0.95]">
+            Free measure &amp; quotation.
+            <br />
+            <span className="text-moffat-red">No obligation.</span>
+          </h2>
+          <p className="mt-4 text-moffat-muted text-base">
+            Fill the form and we&apos;ll be in touch — or message us straight on
+            WhatsApp for the fastest reply.
+          </p>
+        </div>
 
-            <div className="space-y-3">
-              <a
-                data-testid="contact-whatsapp"
-                href={SITE.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 bg-white border border-moffat-line hover:border-moffat-whatsapp rounded-sm p-3 transition-all hover:-translate-y-0.5 hover:shadow-md group"
-              >
-                <img
-                  src={SITE.whatsappButtonImg}
-                  alt="Chat on WhatsApp"
-                  className="h-11 w-auto rounded-full flex-shrink-0"
-                />
-                <div className="flex-1">
-                  <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
-                    Message us on
-                  </p>
-                  <p className="font-bold text-moffat-navy">WhatsApp</p>
+        {/* Form */}
+        <div>
+          <div className="bg-white border border-moffat-line rounded-sm p-5 sm:p-7 md:p-8 shadow-sm">
+            {success ? (
+              <div data-testid="quote-success" className="text-center py-10 px-4 animate-float-up">
+                <div className="mx-auto h-16 w-16 rounded-sm bg-moffat-whatsapp/15 text-moffat-whatsapp flex items-center justify-center">
+                  <Check size={32} strokeWidth={3} />
                 </div>
-                <span className="text-xs font-bold text-moffat-whatsapp group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
-              </a>
-
-              <a
-                data-testid="contact-call"
-                href={`tel:${SITE.phoneTel}`}
-                className="flex items-center gap-4 bg-white border border-moffat-line hover:border-moffat-navy rounded-sm p-4 transition-all hover:-translate-y-0.5 hover:shadow-md group"
-              >
-                <span className="h-11 w-11 rounded-sm bg-moffat-navy text-white flex items-center justify-center">
-                  <Phone size={20} strokeWidth={2.5} />
-                </span>
-                <div className="flex-1">
-                  <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
-                    Give us a
-                  </p>
-                  <p className="font-bold text-moffat-navy">Call us today</p>
+                <h3 className="mt-5 font-display text-3xl text-moffat-navy uppercase">
+                  Thanks — got it!
+                </h3>
+                <p className="mt-2 text-moffat-muted max-w-md mx-auto">
+                  We&apos;ve received your request and will be in touch shortly to
+                  arrange your free measure & quotation.
+                </p>
+                <div className="mt-5 flex justify-center">
+                  <WhatsAppButton variant="hero" testId="quote-success-whatsapp" />
                 </div>
-                <span className="text-xs font-bold text-moffat-navy group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
-              </a>
-
-              <a
-                data-testid="contact-email"
-                href={`mailto:${SITE.email}`}
-                className="flex items-center gap-4 bg-white border border-moffat-line hover:border-moffat-red rounded-sm p-4 transition-all hover:-translate-y-0.5 hover:shadow-md group"
-              >
-                <span className="h-11 w-11 rounded-sm bg-moffat-red text-white flex items-center justify-center">
-                  <Mail size={20} strokeWidth={2.5} />
-                </span>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
-                    Send us
-                  </p>
-                  <p className="font-bold text-moffat-navy">An email</p>
-                </div>
-                <span className="text-xs font-bold text-moffat-red group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
-              </a>
-
-              <div className="flex items-center gap-3 px-1 pt-1 text-sm text-moffat-muted">
-                <MapPin size={16} className="text-moffat-navy" strokeWidth={2.5} />
-                <span>
-                  Covering <strong className="text-moffat-navy">{SITE.coverage}</strong>
-                </span>
               </div>
-            </div>
-
-            <div className="hidden md:flex items-center gap-4 bg-moffat-navy text-white border border-moffat-line rounded-sm p-4">
-              <img
-                src={SITE.qrUrl}
-                alt="WhatsApp QR code"
-                className="h-24 w-24 rounded-sm bg-white p-1"
-              />
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-moffat-red">
-                  Scan with your phone
-                </p>
-                <p className="font-display text-lg leading-tight mt-1">
-                  MESSAGE US ON WHATSAPP
-                </p>
-                <p className="text-xs text-white/70 mt-1">
-                  Quickest way to get a quote.
-                </p>
-              </div>
-            </div>
-          </aside>
-
-          {/* Right: form */}
-          <div className="lg:col-span-7">
-            <div className="bg-white border border-moffat-line rounded-sm p-5 sm:p-7 md:p-8 shadow-sm">
-              {success ? (
-                <div data-testid="quote-success" className="text-center py-10 px-4 animate-float-up">
-                  <div className="mx-auto h-16 w-16 rounded-sm bg-moffat-whatsapp/15 text-moffat-whatsapp flex items-center justify-center">
-                    <Check size={32} strokeWidth={3} />
-                  </div>
-                  <h3 className="mt-5 font-display text-3xl text-moffat-navy uppercase">
-                    Thanks — got it!
-                  </h3>
-                  <p className="mt-2 text-moffat-muted max-w-md mx-auto">
-                    We've received your request and will be in touch shortly to
-                    arrange your free measure & quotation.
-                  </p>
-                  <div className="mt-5 flex justify-center">
-                    <WhatsAppButton variant="hero" testId="quote-success-whatsapp" />
-                  </div>
-                </div>
-              ) : (
-                <form data-testid="quote-form" onSubmit={onSubmit} className="space-y-4">
+            ) : (
+              <form data-testid="quote-form" onSubmit={onSubmit} className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <Field label="Your name *">
                       <input
@@ -323,6 +231,98 @@ export default function QuoteForm() {
                   </p>
                 </form>
               )}
+            </div>
+        </div>
+
+        {/* Contact options under the form */}
+        <div className="mt-10 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
+            <a
+              data-testid="contact-whatsapp"
+              href={SITE.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 bg-white border border-moffat-line hover:border-moffat-whatsapp rounded-sm p-3 transition-all hover:-translate-y-0.5 hover:shadow-md group"
+            >
+              <img
+                src={SITE.whatsappButtonImg}
+                alt="Chat on WhatsApp"
+                className="h-11 w-auto rounded-full flex-shrink-0"
+              />
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
+                  Message us on
+                </p>
+                <p className="font-bold text-moffat-navy">WhatsApp</p>
+              </div>
+              <span className="text-xs font-bold text-moffat-whatsapp group-hover:translate-x-1 transition-transform">
+                →
+              </span>
+            </a>
+
+            <a
+              data-testid="contact-call"
+              href={`tel:${SITE.phoneTel}`}
+              className="flex items-center gap-4 bg-white border border-moffat-line hover:border-moffat-navy rounded-sm p-4 transition-all hover:-translate-y-0.5 hover:shadow-md group"
+            >
+              <span className="h-11 w-11 rounded-sm bg-moffat-navy text-white flex items-center justify-center flex-shrink-0">
+                <Phone size={20} strokeWidth={2.5} />
+              </span>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
+                  Give us a
+                </p>
+                <p className="font-bold text-moffat-navy">Call us today</p>
+              </div>
+              <span className="text-xs font-bold text-moffat-navy group-hover:translate-x-1 transition-transform">
+                →
+              </span>
+            </a>
+
+            <a
+              data-testid="contact-email"
+              href={`mailto:${SITE.email}`}
+              className="flex items-center gap-4 bg-white border border-moffat-line hover:border-moffat-red rounded-sm p-4 transition-all hover:-translate-y-0.5 hover:shadow-md group"
+            >
+              <span className="h-11 w-11 rounded-sm bg-moffat-red text-white flex items-center justify-center flex-shrink-0">
+                <Mail size={20} strokeWidth={2.5} />
+              </span>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
+                  Send us
+                </p>
+                <p className="font-bold text-moffat-navy">An email</p>
+              </div>
+              <span className="text-xs font-bold text-moffat-red group-hover:translate-x-1 transition-transform">
+                →
+              </span>
+            </a>
+          </div>
+
+          <div className="flex items-center justify-center gap-3 text-sm text-moffat-muted">
+            <MapPin size={16} className="text-moffat-navy" strokeWidth={2.5} />
+            <span>
+              Covering{" "}
+              <strong className="text-moffat-navy">{SITE.coverage}</strong>
+            </span>
+          </div>
+
+          <div className="hidden md:flex items-center justify-center gap-5 bg-moffat-navy text-white border border-moffat-line rounded-sm p-5 max-w-xl mx-auto">
+            <img
+              src={SITE.qrUrl}
+              alt="WhatsApp QR code"
+              className="h-24 w-24 rounded-sm bg-white p-1 flex-shrink-0"
+            />
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-moffat-red">
+                Scan with your phone
+              </p>
+              <p className="font-display text-lg leading-tight mt-1">
+                MESSAGE US ON WHATSAPP
+              </p>
+              <p className="text-xs text-white/70 mt-1">
+                Quickest way to get a quote.
+              </p>
             </div>
           </div>
         </div>
