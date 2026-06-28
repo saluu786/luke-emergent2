@@ -1,11 +1,13 @@
 import React from "react";
-import { Phone, Mail, MapPin, Facebook, Star } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook } from "lucide-react";
 import { SITE, TOWNS } from "../site.config";
 
-/* Brand-coloured "Find us on" badges */
+/* Brand-coloured social icon row */
 function SocialBadges() {
+  const base =
+    "h-11 w-11 inline-flex items-center justify-center rounded-full shadow-md hover:-translate-y-0.5 transition-transform";
   return (
-    <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+    <div className="mt-4 flex items-center gap-2.5">
       {/* Facebook */}
       <a
         data-testid="footer-facebook"
@@ -13,11 +15,11 @@ function SocialBadges() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Find us on Facebook"
-        className="flex items-center gap-2 rounded-sm px-3 py-2.5 text-white font-bold text-sm hover:-translate-y-0.5 transition-transform shadow-md"
+        title="Facebook"
+        className={`${base} text-white`}
         style={{ backgroundColor: "#1877F2" }}
       >
-        <Facebook size={18} fill="currentColor" strokeWidth={0} />
-        <span>Facebook</span>
+        <Facebook size={20} fill="currentColor" strokeWidth={0} />
       </a>
 
       {/* Google reviews */}
@@ -27,13 +29,10 @@ function SocialBadges() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Google reviews"
-        className="flex items-center gap-2 rounded-sm px-3 py-2.5 bg-white text-gray-800 font-bold text-sm hover:-translate-y-0.5 transition-transform shadow-md"
+        title="Google reviews"
+        className={`${base} bg-white`}
       >
         <GoogleGIcon />
-        <span>Google</span>
-        <span className="ml-auto flex items-center gap-0.5 text-yellow-500">
-          <Star size={12} fill="currentColor" strokeWidth={0} />
-        </span>
       </a>
 
       {/* Checkatrade */}
@@ -43,11 +42,11 @@ function SocialBadges() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Find us on Checkatrade"
-        className="flex items-center gap-2 rounded-sm px-3 py-2.5 text-[#003B71] font-bold text-sm hover:-translate-y-0.5 transition-transform shadow-md"
+        title="Checkatrade"
+        className={base}
         style={{ backgroundColor: "#FFCC00" }}
       >
         <CheckatradeIcon />
-        <span>Checkatrade</span>
       </a>
 
       {/* Trustpilot */}
@@ -57,11 +56,11 @@ function SocialBadges() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Find us on Trustpilot"
-        className="flex items-center gap-2 rounded-sm px-3 py-2.5 text-white font-bold text-sm hover:-translate-y-0.5 transition-transform shadow-md"
+        title="Trustpilot"
+        className={base}
         style={{ backgroundColor: "#00B67A" }}
       >
         <TrustpilotIcon />
-        <span>Trustpilot</span>
       </a>
     </div>
   );
@@ -71,8 +70,8 @@ function SocialBadges() {
 function GoogleGIcon() {
   return (
     <svg
-      width="18"
-      height="18"
+      width="22"
+      height="22"
       viewBox="0 0 48 48"
       aria-hidden="true"
       className="flex-shrink-0"
@@ -97,12 +96,12 @@ function GoogleGIcon() {
   );
 }
 
-/* Inline SVG: Checkatrade-style checkmark badge */
+/* Inline SVG: Checkatrade red tick on yellow */
 function CheckatradeIcon() {
   return (
     <svg
-      width="18"
-      height="18"
+      width="22"
+      height="22"
       viewBox="0 0 24 24"
       aria-hidden="true"
       className="flex-shrink-0"
@@ -119,12 +118,12 @@ function CheckatradeIcon() {
   );
 }
 
-/* Inline SVG: Trustpilot star */
+/* Inline SVG: Trustpilot white star */
 function TrustpilotIcon() {
   return (
     <svg
-      width="18"
-      height="18"
+      width="22"
+      height="22"
       viewBox="0 0 24 24"
       aria-hidden="true"
       className="flex-shrink-0"
