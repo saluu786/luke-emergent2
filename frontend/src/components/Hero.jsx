@@ -30,7 +30,7 @@ export default function Hero() {
             src={SITE.heroBannerUrl}
             alt="Quality flooring expertly fitted — Carpet & Lino fitted by A.Moffat"
             className="w-full h-auto block"
-            fetchpriority="high"
+            fetchPriority="high"
           />
         </div>
 
