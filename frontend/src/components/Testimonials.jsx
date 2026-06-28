@@ -88,15 +88,54 @@ const TESTIMONIALS = [
   },
 ];
 
+function ReviewCard({ t }) {
+  return (
+    <figure className="shrink-0 w-[300px] sm:w-[340px] md:w-[380px] bg-white border border-moffat-line rounded-sm p-6 md:p-7 mx-3 shadow-sm">
+      <Quote
+        size={36}
+        className="text-moffat-red/15 absolute"
+        strokeWidth={1.5}
+        style={{ position: "static", float: "right" }}
+      />
+      <div className="flex items-center gap-0.5 text-yellow-500">
+        {[...Array(5)].map((_, i) => (
+          <Star key={i} size={15} fill="currentColor" strokeWidth={0} />
+        ))}
+      </div>
+      <blockquote className="mt-3 text-moffat-text text-[14.5px] leading-relaxed min-h-[112px]">
+        "{t.body}"
+      </blockquote>
+      <figcaption className="mt-4 pt-3 border-t border-moffat-line flex items-end justify-between gap-3">
+        <div>
+          <p className="font-display text-sm text-moffat-navy">
+            {t.name.toUpperCase()}
+          </p>
+          <p className="text-[10.5px] text-moffat-muted font-semibold uppercase tracking-widest mt-0.5">
+            {t.location}
+          </p>
+        </div>
+        {t.service && (
+          <span className="text-[10px] font-bold uppercase tracking-wider bg-moffat-cream text-moffat-navy px-2 py-1 rounded-sm whitespace-nowrap">
+            {t.service}
+          </span>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function Testimonials() {
+  // duplicate the array for seamless infinite scroll
+  const track = [...TESTIMONIALS, ...TESTIMONIALS];
+
   return (
     <section
       id="testimonials"
       data-testid="testimonials-section"
-      className="section-pad bg-moffat-cream relative"
+      className="section-pad bg-moffat-cream relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
           <p className="font-script text-3xl text-moffat-red leading-none">
             What customers say
           </p>
@@ -104,43 +143,39 @@ export default function Testimonials() {
             Reliable.<br />Professional.<br />Recommended.
           </h2>
         </div>
+      </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-          {TESTIMONIALS.map((t, idx) => (
-            <figure
-              key={idx}
-              data-testid={`testimonial-${idx}`}
-              className="relative bg-white border border-moffat-line rounded-sm p-6 md:p-7 hover:shadow-xl transition-shadow"
-            >
-              <Quote
-                size={42}
-                className="text-moffat-red/15 absolute top-4 right-4"
-                strokeWidth={1.5}
-              />
-              <div className="flex items-center gap-0.5 text-yellow-500">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={16} fill="currentColor" strokeWidth={0} />
-                ))}
-              </div>
-              <blockquote className="mt-4 text-moffat-text text-[15px] leading-relaxed">
-                "{t.body}"
-              </blockquote>
-              <figcaption className="mt-5 pt-4 border-t border-moffat-line flex items-end justify-between gap-3">
-                <div>
-                  <p className="font-display text-base text-moffat-navy">
-                    {t.name.toUpperCase()}
-                  </p>
-                  <p className="text-xs text-moffat-muted font-semibold uppercase tracking-widest mt-0.5">
-                    {t.location}
-                  </p>
-                </div>
-                {t.service && (
-                  <span className="text-[10px] font-bold uppercase tracking-wider bg-moffat-cream text-moffat-navy px-2 py-1 rounded-sm whitespace-nowrap">
-                    {t.service}
-                  </span>
-                )}
-              </figcaption>
-            </figure>
+      {/* Marquee track — full bleed for nice edge fade */}
+      <div
+        data-testid="testimonials-marquee"
+        className="relative w-full overflow-hidden group"
+      >
+        {/* Edge fades */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-12 md:w-24 z-10"
+          style={{
+            background:
+              "linear-gradient(to right, var(--moffat-cream), transparent)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-12 md:w-24 z-10"
+          style={{
+            background:
+              "linear-gradient(to left, var(--moffat-cream), transparent)",
+          }}
+        />
+
+        <div
+          className="flex w-max animate-marquee-slow group-hover:[animation-play-state:paused]"
+          aria-label="Customer reviews carousel"
+        >
+          {track.map((t, idx) => (
+            <div key={idx} data-testid={`testimonial-${idx % TESTIMONIALS.length}`}>
+              <ReviewCard t={t} />
+            </div>
           ))}
         </div>
       </div>
