@@ -172,7 +172,7 @@ export default function WhyChooseUs() {
                 WhatsApp anytime.
               </p>
             </div>
-            <div className="flex flex-wrap items-stretch gap-3 w-full md:w-auto">
+            <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto md:flex-shrink-0">
               <a
                 data-testid="why-quote-cta"
                 href="#quote"
