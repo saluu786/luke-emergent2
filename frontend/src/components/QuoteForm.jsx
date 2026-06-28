@@ -145,11 +145,9 @@ export default function QuoteForm() {
                 </span>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
-                    Email
+                    Send us
                   </p>
-                  <p className="font-bold text-moffat-navy truncate">
-                    {SITE.email}
-                  </p>
+                  <p className="font-bold text-moffat-navy">An email</p>
                 </div>
                 <span className="text-xs font-bold text-moffat-red group-hover:translate-x-1 transition-transform">
                   →

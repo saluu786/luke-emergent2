@@ -87,10 +87,10 @@ export default function Footer() {
                 <a
                   data-testid="footer-email"
                   href={`mailto:${SITE.email}`}
-                  className="flex items-center gap-3 text-white/90 hover:text-white break-all"
+                  className="flex items-center gap-3 text-white/90 hover:text-white"
                 >
                   <Mail size={16} className="text-moffat-red" strokeWidth={2.5} />
-                  <span className="font-semibold">{SITE.email}</span>
+                  <span className="font-semibold">Email us</span>
                 </a>
               </li>
               <li className="flex items-center gap-3 text-white/90">
