@@ -20,22 +20,22 @@ export default function Hero() {
       {/* Top decorative red bar */}
       <div className="h-1.5 bg-moffat-red" />
 
-      {/* ===== New branded banner ===== */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 md:pt-10 md:pb-8">
-        <div
-          data-testid="hero-banner"
-          className="relative rounded-md overflow-hidden shadow-2xl border-2 border-white animate-float-up"
-        >
-          <img
-            src={SITE.heroBannerUrl}
-            alt="Quality flooring expertly fitted — Carpet & Lino fitted by A.Moffat"
-            className="w-full h-auto block"
-            fetchPriority="high"
-          />
-        </div>
+      {/* ===== New branded banner (full bleed) ===== */}
+      <div
+        data-testid="hero-banner"
+        className="relative w-full overflow-hidden animate-float-up bg-moffat-charcoal"
+      >
+        <img
+          src={SITE.heroBannerUrl}
+          alt="Quality flooring expertly fitted — Carpet & Lino fitted by A.Moffat"
+          className="block w-full h-auto"
+          fetchPriority="high"
+        />
+      </div>
 
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6 md:pt-8 md:pb-8">
         {/* CTA strip directly below banner */}
-        <div className="mt-5 md:mt-6 flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-4">
+        <div className="flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-4">
           <div className="flex flex-wrap items-stretch gap-3">
             <a
               data-testid="hero-quote-cta"
