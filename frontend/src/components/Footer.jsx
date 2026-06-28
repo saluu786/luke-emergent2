@@ -74,14 +74,13 @@ export default function Footer() {
                   href={SITE.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-white/90 hover:text-white"
+                  className="inline-flex items-center hover:opacity-90 transition-opacity"
                 >
                   <img
                     src={SITE.whatsappButtonImg}
-                    alt="WhatsApp"
-                    className="h-5 w-auto rounded-full flex-shrink-0"
+                    alt="Chat on WhatsApp"
+                    className="h-10 w-auto rounded-full"
                   />
-                  <span className="font-semibold">WhatsApp {SITE.phone}</span>
                 </a>
               </li>
               <li>

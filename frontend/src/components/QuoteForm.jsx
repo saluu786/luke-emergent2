@@ -107,9 +107,9 @@ export default function QuoteForm() {
                 />
                 <div className="flex-1">
                   <p className="text-xs font-bold uppercase tracking-wider text-moffat-muted">
-                    WhatsApp
+                    Message us on
                   </p>
-                  <p className="font-bold text-moffat-navy">{SITE.phone}</p>
+                  <p className="font-bold text-moffat-navy">WhatsApp</p>
                 </div>
                 <span className="text-xs font-bold text-moffat-whatsapp group-hover:translate-x-1 transition-transform">
                   →
