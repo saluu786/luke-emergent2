@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { X, Maximize2 } from "lucide-react";
 import { BRAND_POSTERS } from "../site.config";
 
@@ -13,6 +13,15 @@ const POSTERS = [
 
 export default function Gallery() {
   const [active, setActive] = useState(null);
+
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setActive(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [active]);
 
   return (
     <section
