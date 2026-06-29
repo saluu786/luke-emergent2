@@ -8,26 +8,18 @@ import {
   Check,
   MapPin,
 } from "lucide-react";
-import { SITE } from "../site.config";
+import { SITE, SERVICES, CLIENTS } from "../site.config";
 import WhatsAppButton from "./WhatsAppButton";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const SERVICE_OPTIONS = [
-  "Carpets",
-  "Lino / Vinyl",
-  "Luxury Vinyl Tiles (LVT)",
-  "Carpet Tiles",
-  "Stair Carpets & Runners",
-  "Safety Flooring",
-  "Floor Screeding / Preparation",
-  "Subfloor Repairs / DPM",
-  "Uplift & Disposal",
+  ...SERVICES.map((s) => s.name),
   "Other / Not sure",
 ];
 
-const PROPERTY_OPTIONS = ["Home", "Rental / Letting", "New Build", "Commercial", "Other"];
+const PROPERTY_OPTIONS = [...CLIENTS, "Other"];
 
 export default function QuoteForm() {
   const [form, setForm] = useState({
