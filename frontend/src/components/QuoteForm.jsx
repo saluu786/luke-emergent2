@@ -31,6 +31,34 @@ export default function QuoteForm() {
 
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
+  const buildMailto = (p) => {
+    const lines = [
+      "═══════════════════════════════════════",
+      "         NEW QUOTE REQUEST",
+      "  Carpet & Lino Fitted by A.Moffat",
+      "═══════════════════════════════════════",
+      "",
+      `  Name           :  ${p.name}`,
+      `  Phone          :  ${p.phone}`,
+      `  Email          :  ${p.email || "—"}`,
+      `  Postcode       :  ${p.postcode || "—"}`,
+      `  Property type  :  ${p.property_type || "—"}`,
+      `  Service        :  ${p.service || "—"}`,
+      "",
+      "───────────────────────────────────────",
+      "  Message",
+      "───────────────────────────────────────",
+      `  ${p.message ? p.message.replace(/\n/g, "\n  ") : "(no message provided)"}`,
+      "",
+      "───────────────────────────────────────",
+      "  Sent via floorsbyamoffat.co.uk",
+      "───────────────────────────────────────",
+    ];
+    const subject = `Quote Request — ${p.name}${p.service ? ` (${p.service})` : ""}`;
+    const body = lines.join("\n");
+    return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   const onSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.phone.trim()) {
@@ -38,22 +66,32 @@ export default function QuoteForm() {
       return;
     }
     setSubmitting(true);
+    const payload = {
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim() || null,
+      postcode: form.postcode.trim() || null,
+      property_type: form.property_type || null,
+      service: form.service || null,
+      message: form.message.trim() || null,
+    };
+
+    // Save a copy to the backend (best-effort — don't block the user if it fails)
     try {
-      const payload = {
-        name: form.name.trim(),
-        phone: form.phone.trim(),
-        email: form.email.trim() || null,
-        postcode: form.postcode.trim() || null,
-        property_type: form.property_type || null,
-        service: form.service || null,
-        message: form.message.trim() || null,
-      };
       await axios.post(`${API}/quote`, payload);
+    } catch (err) {
+      console.warn("Backend save failed (continuing with mailto):", err);
+    }
+
+    // Open the user's own email client with the request pre-filled
+    try {
+      const url = buildMailto(payload);
+      window.location.href = url;
       setSuccess(true);
-      toast.success("Thanks! We'll be in touch shortly.");
+      toast.success("Opening your email — just press send to finish.");
     } catch (err) {
       console.error(err);
-      toast.error("Couldn't send your request. Please WhatsApp or call us directly.");
+      toast.error("Couldn't open your email app. Please WhatsApp or call us directly.");
     } finally {
       setSubmitting(false);
     }
@@ -91,11 +129,15 @@ export default function QuoteForm() {
                   <Check size={32} strokeWidth={3} />
                 </div>
                 <h3 className="mt-5 font-display text-3xl text-moffat-navy uppercase">
-                  Thanks — got it!
+                  Almost there!
                 </h3>
-                <p className="mt-2 text-moffat-muted max-w-md mx-auto">
-                  We&apos;ve received your request and will be in touch shortly to
-                  arrange your free measure & quotation.
+                <p className="mt-3 text-moffat-muted max-w-md mx-auto">
+                  Your email app should have opened with your request ready to
+                  send — just hit <strong>Send</strong> and we&apos;ll be in
+                  touch shortly.
+                </p>
+                <p className="mt-2 text-sm text-moffat-muted max-w-md mx-auto">
+                  Didn&apos;t open? Use WhatsApp instead:
                 </p>
                 <div className="mt-5 flex justify-center">
                   <WhatsAppButton variant="hero" testId="quote-success-whatsapp" />
@@ -202,10 +244,10 @@ export default function QuoteForm() {
                     {submitting ? (
                       <>
                         <Loader2 size={18} className="animate-spin" />
-                        SENDING…
+                        OPENING EMAIL…
                       </>
                     ) : (
-                      <>REQUEST MY FREE QUOTE</>
+                      <>SEND VIA EMAIL</>
                     )}
                   </button>
 
