@@ -1,4 +1,32 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
+
+/* Holds CSS entrance animations (enter-item / word-reveal) paused until the
+   block scrolls into view, so they play where the visitor can actually see
+   them (on desktop the banner fills the first screen). */
+function useInView(rootMargin = "0px 0px -12% 0px") {
+  const ref = useRef(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || inView) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin, threshold: 0.05 },
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [inView, rootMargin]);
+  return [ref, inView];
+}
 import { Phone, Star, ShieldCheck, ArrowRight } from "lucide-react";
 import { SITE, BRAND_POSTERS } from "../site.config";
 import WhatsAppButton from "./WhatsAppButton";
@@ -11,6 +39,8 @@ const TRUST_BADGES = [
 ];
 
 export default function Hero() {
+  const [ctaRef, ctaInView] = useInView();
+  const [boldRef, boldInView] = useInView();
   return (
     <section
       id="top"
@@ -23,7 +53,7 @@ export default function Hero() {
       {/* ===== New branded banner (full bleed) ===== */}
       <div
         data-testid="hero-banner"
-        className="relative w-full overflow-hidden bg-moffat-charcoal"
+        className="relative w-full overflow-hidden bg-moffat-charcoal shimmer-wrap"
       >
         <img
           src={SITE.heroBannerUrl}
@@ -33,14 +63,17 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6 md:pt-8 md:pb-8">
+      <div
+        ref={ctaRef}
+        className={`relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6 md:pt-8 md:pb-8 ${ctaInView ? "" : "await-inview"}`}
+      >
         {/* CTA strip directly below banner */}
         <div className="flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-4">
           <div className="flex flex-wrap items-stretch gap-3">
             <a
               data-testid="hero-quote-cta"
               href="#quote"
-              className="group btn-sheen enter-item inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-sm md:text-base px-6 h-14 rounded-sm shadow-lg shadow-moffat-red/25 transition-all hover:-translate-y-0.5 hover:shadow-moffat-red/40 whitespace-nowrap"
+              className="group btn-sheen shimmer-wrap enter-item inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-sm md:text-base px-6 h-14 rounded-sm shadow-lg shadow-moffat-red/25 transition-all hover:-translate-y-0.5 hover:shadow-moffat-red/40 whitespace-nowrap"
               style={{ animationDelay: "0.4s" }}
             >
               GET MY FREE QUOTE
@@ -74,7 +107,10 @@ export default function Hero() {
       </div>
 
       {/* ===== Bold typography hero (previous design) ===== */}
-      <div className="relative pt-4 pb-12 md:pt-8 md:pb-20">
+      <div
+        ref={boldRef}
+        className={`relative pt-4 pb-12 md:pt-8 md:pb-20 ${boldInView ? "" : "await-inview"}`}
+      >
         {/* Decorative diagonal accents */}
         <div
           aria-hidden="true"
@@ -142,7 +178,7 @@ export default function Hero() {
                 <a
                   data-testid="hero-quote-cta-secondary"
                   href="#quote"
-                  className="group inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-sm md:text-base px-6 h-14 rounded-sm shadow-lg shadow-moffat-red/25 transition-all hover:-translate-y-0.5 whitespace-nowrap"
+                  className="group shimmer-wrap cta-attention inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-sm md:text-base px-6 h-14 rounded-sm shadow-lg shadow-moffat-red/25 transition-all hover:-translate-y-0.5 whitespace-nowrap"
                 >
                   GET MY FREE QUOTE
                   <ArrowRight

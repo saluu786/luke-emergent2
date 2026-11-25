@@ -120,7 +120,7 @@ body {
 @keyframes float-up {
     0% {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(70px) scale(0.92) rotate(-2deg);
     }
     100% {
         opacity: 1;
@@ -128,7 +128,7 @@ body {
     }
 }
 .animate-float-up {
-    animation: float-up 0.7s ease-out both;
+    animation: float-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes marquee {
@@ -233,9 +233,9 @@ body {
 /* Soft floating movement for decorative badges */
 @keyframes float-bob {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    50% { transform: translateY(-16px) rotate(-3deg); }
 }
-.animate-float-bob { animation: float-bob 4.5s ease-in-out infinite; }
+.animate-float-bob { animation: float-bob 3.8s ease-in-out infinite; }
 
 /* Slow rotation for ambient badges */
 @keyframes slow-spin {
@@ -264,8 +264,8 @@ body {
     );
     transform: translateX(-120%) skewX(-15deg);
     pointer-events: none;
-    animation: shimmer 4.5s ease-in-out infinite;
-    animation-delay: 1.5s;
+    animation: shimmer 3.5s ease-in-out infinite;
+    animation-delay: 1.2s;
 }
 
 /* Scrolling star shine for testimonial headline */
@@ -296,34 +296,50 @@ body {
 
 /* Staggered entrance helpers */
 @keyframes fade-up-stagger {
-    0%   { opacity: 0; transform: translateY(24px); }
-    100% { opacity: 1; transform: translateY(0); }
+    0%   { opacity: 0; transform: translateY(48px) scale(0.94); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 .enter-item {
-    opacity: 0;
-    animation: fade-up-stagger 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: fade-up-stagger 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* Banner cinematic zoom on load */
 @keyframes hero-zoom {
-    0%   { transform: scale(1.06); opacity: 0.85; }
-    100% { transform: scale(1);    opacity: 1; }
+    0%   { transform: scale(1.25); opacity: 0; filter: blur(8px) brightness(0.6); }
+    100% { transform: scale(1);    opacity: 1; filter: blur(0) brightness(1); }
 }
-.animate-hero-zoom { animation: hero-zoom 1.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* Continuous slow Ken Burns push-in after the entrance */
+@keyframes ken-burns {
+    0%   { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.1) translate(-2%, -1.5%); }
+}
+.animate-hero-zoom {
+    transform-origin: 30% 50%;
+    animation:
+        hero-zoom 2s cubic-bezier(0.22, 1, 0.36, 1) both,
+        ken-burns 14s ease-in-out 2s infinite alternate;
+}
 
 /* Continuous gentle bob for the circular logo badge */
 @keyframes bob-soft {
     0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-    50%      { transform: translateY(-10px) rotate(1.5deg); }
+    50%      { transform: translateY(-18px) rotate(4deg); }
 }
-.animate-bob { animation: bob-soft 5s ease-in-out infinite; }
+.animate-bob { animation: bob-soft 3.6s ease-in-out infinite; }
 
 /* Red diagonal accents slow drift in hero */
 @keyframes stripe-drift {
     0%, 100% { transform: translateX(0) rotate(10deg); }
-    50%      { transform: translateX(-14px) rotate(10deg); }
+    50%      { transform: translateX(-60px) rotate(13deg); }
 }
-.animate-stripe-drift { animation: stripe-drift 9s ease-in-out infinite; transform-origin: top right; }
+.animate-stripe-drift { animation: stripe-drift 6s ease-in-out infinite; transform-origin: top right; }
+@keyframes stripe-drift-sm {
+    0%, 100% { transform: translateX(0) rotate(10deg); }
+    50%      { transform: translateX(-22px) rotate(11deg); }
+}
+@media (max-width: 767px) {
+    .animate-stripe-drift { animation-name: stripe-drift-sm; }
+}
 
 /* Gradient wash sweeping the quote band */
 @keyframes bg-pan {
@@ -362,9 +378,16 @@ body {
 /* QR code slow float */
 @keyframes qr-float {
     0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-8px); }
+    50%      { transform: translateY(-14px) rotate(2deg); }
 }
-.animate-qr-float { animation: qr-float 4.5s ease-in-out infinite; }
+.animate-qr-float { animation: qr-float 3.5s ease-in-out infinite; }
+
+/* Ambient background dot grid pan on navy sections */
+@keyframes dots-pan {
+    0%   { background-position: 0 0, 0 0; }
+    100% { background-position: 88px 88px, 128px 128px; }
+}
+.animate-dots-pan { animation: dots-pan 12s linear infinite; }
 
 /* Form input focus pop */
 @keyframes focus-pop {
@@ -394,32 +417,6 @@ body {
 }
 .animate-script-pop { animation: script-pop 0.7s cubic-bezier(0.22,1,0.36,1) both; }
 
-/* Letter-by-letter reveal for display headings (uses inline animation-delay per word) */
-@keyframes word-rise {
-    0%   { opacity: 0; transform: translateY(60%) rotate(2deg); }
-    100% { opacity: 1; transform: translateY(0) rotate(0); }
-}
-.word-reveal {
-    display: inline-block;
-    opacity: 0;
-    animation: word-rise 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
-}
-
-/* Ambient background dot grid slow pan on navy sections */
-@keyframes dots-pan {
-    0%   { background-position: 0 0, 0 0; }
-    100% { background-position: 88px 88px, 128px 128px; }
-}
-.animate-dots-pan { animation: dots-pan 40s linear infinite; }
-
-/* Floating WhatsApp fab pulse (stronger, layered ring) */
-@keyframes fab-pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5), 0 0 0 0 rgba(37, 211, 102, 0.3); }
-    50%  { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 0 0 26px rgba(37, 211, 102, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 0 0 0 rgba(37, 211, 102, 0); }
-}
-.animate-fab-pulse { animation: fab-pulse 2.2s cubic-bezier(0.66,0,0,1) infinite; }
-
 /* Sticky bar slide-up entrance on mobile */
 @keyframes slide-up-bar {
     0%   { transform: translateY(100%); }
@@ -429,57 +426,44 @@ body {
 
 /* Word-by-word rise for hero display heading */
 @keyframes word-rise {
-    0%   { opacity: 0; transform: translateY(0.5em) rotate(2deg); }
-    100% { opacity: 1; transform: translateY(0) rotate(0); }
+    0%   { opacity: 0; transform: translateY(0.9em) rotate(6deg) scale(0.8); filter: blur(6px); }
+    100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); filter: blur(0); }
 }
 .word-reveal {
     display: inline-block;
-    opacity: 0;
-    animation: word-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: word-rise 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* Gentle pulsing ring for the floating WhatsApp FAB */
+/* Floating WhatsApp fab pulse (layered ring) */
 @keyframes fab-pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
-    70%  { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6), 0 0 0 0 rgba(37, 211, 102, 0.35); }
+    60%  { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0), 0 0 0 30px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 0 0 0 rgba(37, 211, 102, 0); }
 }
-.animate-fab-pulse { animation: fab-pulse 2.6s ease-out infinite; }
+.animate-fab-pulse { animation: fab-pulse 2s cubic-bezier(0.66,0,0,1) infinite; }
 
 /* Gold star pulse (subtle, used on the big testimonial stars) */
 @keyframes star-pulse {
     0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.14); }
+    50%      { transform: scale(1.3) rotate(12deg); }
 }
 .animate-star-pulse { animation: star-pulse 1.8s ease-in-out infinite; }
 
-/* Icon wiggle for trust pills & feature icons */
-@keyframes icon-wiggle {
-    0%, 100% { transform: rotate(0deg) scale(1); }
-    25%      { transform: rotate(-9deg) scale(1.08); }
-    75%      { transform: rotate(9deg)  scale(1.08); }
+/* Periodic attention nudge for primary CTAs */
+@keyframes cta-attention {
+    0%, 82%, 100% { transform: translateY(0) scale(1); }
+    86%           { transform: translateY(-4px) scale(1.05); }
+    90%           { transform: translateY(0) scale(0.98); }
+    94%           { transform: translateY(-2px) scale(1.03); }
 }
-.group:hover .wiggle-hover { animation: icon-wiggle 0.5s ease-in-out; }
+.cta-attention { animation: cta-attention 4s ease-in-out 2.5s infinite; }
 
-/* Town chip hover lift */
-.town-chip {
-    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), background-color 0.3s, border-color 0.3s;
+/* Hold hero entrances until their block is on screen (see Hero.jsx useInView) */
+.await-inview .enter-item,
+.await-inview .word-reveal,
+.await-inview .animate-float-up {
+    animation-play-state: paused;
 }
-.town-chip:hover { transform: translateY(-4px); }
-
-/* Slow ambient pan for dotted navy backgrounds */
-@keyframes dots-pan {
-    0%   { background-position: 0 0, 0 0; }
-    100% { background-position: 88px 88px, 128px 128px; }
-}
-.animate-dots-pan { animation: dots-pan 45s linear infinite; }
-
-/* QR code float */
-@keyframes qr-float {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-6px); }
-}
-.animate-qr-float { animation: qr-float 4.5s ease-in-out infinite; }
 
 /* Reduce-motion respect */
 @media (prefers-reduced-motion: reduce) {
@@ -499,7 +483,8 @@ body {
     .word-reveal,
     .enter-item,
     .animate-slide-up-bar,
-    .shimmer-wrap::after {
+    .shimmer-wrap::after,
+    .cta-attention {
         animation: none !important;
     }
     .enter-item, .word-reveal { opacity: 1 !important; transform: none !important; }

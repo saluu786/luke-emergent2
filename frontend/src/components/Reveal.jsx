@@ -15,7 +15,7 @@ export default function Reveal({
   children,
   variant = "up",
   delay = 0,
-  duration = 700,
+  duration = 1000,
   once = true,
   threshold = 0.15,
   className = "",
@@ -52,7 +52,7 @@ export default function Reveal({
           }
         });
       },
-      { threshold, rootMargin: "0px 0px -40px 0px" },
+      { threshold, rootMargin: "0px 0px -60px 0px" },
     );
     io.observe(node);
     return () => io.disconnect();
@@ -61,15 +61,15 @@ export default function Reveal({
   const hidden = (() => {
     switch (variant) {
       case "up":
-        return "opacity-0 translate-y-6";
+        return "opacity-0 translate-y-16";
       case "down":
-        return "opacity-0 -translate-y-6";
+        return "opacity-0 -translate-y-16";
       case "left":
-        return "opacity-0 -translate-x-8";
+        return "opacity-0 -translate-x-24";
       case "right":
-        return "opacity-0 translate-x-8";
+        return "opacity-0 translate-x-24";
       case "zoom":
-        return "opacity-0 scale-[0.96]";
+        return "opacity-0 scale-[0.85]";
       case "fade":
       default:
         return "opacity-0";
