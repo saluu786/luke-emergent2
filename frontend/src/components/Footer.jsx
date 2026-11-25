@@ -264,6 +264,33 @@ export default function Footer() {
             QUALITY WORK • GREAT FINISH • BUILT TO LAST
           </p>
         </div>
+
+        {/* Designer credit */}
+        <div
+          data-testid="footer-credit"
+          className="mt-6 pt-5 border-t border-white/5 text-center"
+        >
+          <a
+            href="https://www.lukoai.co.uk"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="footer-credit-link"
+            className="group inline-block leading-tight transition-opacity hover:opacity-90"
+          >
+            <p className="text-[13px] text-white/70">
+              Designed &amp; Developed by{" "}
+              <span className="font-bold text-white group-hover:underline underline-offset-4 decoration-[#8ec5ff] decoration-2 transition-colors">
+                LUKO
+              </span>{" "}
+              <span className="font-bold text-[#8ec5ff] group-hover:underline underline-offset-4 decoration-[#8ec5ff] decoration-2 transition-colors">
+                AI
+              </span>
+            </p>
+            <p className="mt-1 text-[11px] text-white/45 tracking-wide">
+              Everything Digital. Powered by AI.
+            </p>
+          </a>
+        </div>
       </div>
     </footer>
   );

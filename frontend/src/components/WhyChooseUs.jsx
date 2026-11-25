@@ -7,6 +7,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { SITE } from "../site.config";
+import Reveal from "./Reveal";
+import CountUp from "./CountUp";
 
 const STATS = [
   { value: "20+", label: "Years experience" },
@@ -80,20 +82,20 @@ export default function WhyChooseUs() {
                   {s.value.includes("£") ? (
                     <>
                       <span className="text-moffat-red">£</span>
-                      {s.value.slice(1)}
+                      <CountUp value={s.value.slice(1)} />
                     </>
                   ) : s.value.includes("+") ? (
                     <>
-                      {s.value.replace("+", "")}
+                      <CountUp value={s.value.replace("+", "")} />
                       <span className="text-moffat-red">+</span>
                     </>
                   ) : s.value.includes("★") ? (
                     <>
-                      {s.value.replace("★", "")}
-                      <span className="text-yellow-400">★</span>
+                      <CountUp value={s.value.replace("★", "")} />
+                      <span className="text-yellow-400 animate-twinkle inline-block">★</span>
                     </>
                   ) : (
-                    s.value
+                    <CountUp value={s.value} />
                   )}
                 </p>
                 <p className="text-[11px] md:text-xs font-bold uppercase tracking-[0.18em] text-white/70 mt-2">
@@ -126,12 +128,12 @@ export default function WhyChooseUs() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-5 md:gap-6">
-            {FEATURES.map(({ icon: Icon, title, body, accent }) => (
-              <article
-                key={title}
-                data-testid={`feature-${accent}`}
-                className="group relative bg-white border border-moffat-line rounded-sm p-6 md:p-7 hover:shadow-2xl transition-all hover:-translate-y-1.5"
-              >
+            {FEATURES.map(({ icon: Icon, title, body, accent }, i) => (
+              <Reveal key={title} variant="up" delay={i * 120} className="h-full">
+                  <article
+                  data-testid={`feature-${accent}`}
+                  className="group relative bg-white border border-moffat-line rounded-sm p-6 md:p-7 hover:shadow-2xl transition-all hover:-translate-y-1.5 h-full"
+                >
                 <p className="font-display text-7xl text-moffat-cream group-hover:text-moffat-red/20 transition-colors leading-none absolute top-4 right-5">
                   {accent}
                 </p>
@@ -145,6 +147,7 @@ export default function WhyChooseUs() {
                   {body}
                 </p>
               </article>
+              </Reveal>
             ))}
           </div>
 

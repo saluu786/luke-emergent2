@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { SERVICES } from "../site.config";
+import Reveal from "./Reveal";
 
 const EXTRA_SERVICES = [
   "Insurance Work",
@@ -21,7 +22,8 @@ export default function Services() {
       className="section-pad bg-moffat-cream relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+        <Reveal variant="up">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
             <p className="font-script text-3xl text-moffat-red leading-none">
               Products & services
@@ -35,14 +37,20 @@ export default function Services() {
             new builds and commercial fit-outs.
           </p>
         </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {SERVICES.map((s, idx) => (
-            <article
+            <Reveal
               key={s.key}
-              data-testid={`service-card-${s.key}`}
-              className="group relative bg-white rounded-sm overflow-hidden border border-moffat-line hover:shadow-2xl transition-all hover:-translate-y-1.5"
+              variant="up"
+              delay={Math.min((idx % 6) * 70, 350)}
+              className="h-full"
             >
+              <article
+                data-testid={`service-card-${s.key}`}
+                className="group relative bg-white rounded-sm overflow-hidden border border-moffat-line hover:shadow-2xl transition-all hover:-translate-y-1.5 h-full"
+              >
               <div className="relative aspect-square overflow-hidden bg-moffat-navyDeep">
                 <img
                   src={s.image}
@@ -71,6 +79,7 @@ export default function Services() {
                 </a>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
 
