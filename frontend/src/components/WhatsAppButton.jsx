@@ -15,7 +15,7 @@ export default function WhatsAppButton({
   testId = "whatsapp-button",
 }) {
   const base =
-    "inline-flex items-center justify-center select-none transition-transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-moffat-whatsapp focus-visible:ring-offset-2";
+    "inline-flex items-center justify-center select-none transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-moffat-whatsapp focus-visible:ring-offset-2";
 
   let sizing = "";
   if (variant === "hero") sizing = "h-14";

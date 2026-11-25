@@ -63,7 +63,7 @@ export default function WhyChooseUs() {
       <div className="bg-moffat-navy text-white relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-[0.06]"
+          className="absolute inset-0 opacity-[0.06] animate-dots-pan"
           style={{
             backgroundImage:
               "linear-gradient(135deg, #ffffff 1px, transparent 1px), linear-gradient(45deg, #ffffff 1px, transparent 1px)",
@@ -73,8 +73,12 @@ export default function WhyChooseUs() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
           <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/15">
             {STATS.map((s, idx) => (
-              <div
+              <Reveal
                 key={s.label}
+                variant="up"
+                delay={idx * 100}
+              >
+              <div
                 data-testid={`stat-${idx}`}
                 className="py-5 md:py-2 px-2 md:px-6 text-center md:text-left first:pt-0 md:first:pl-0 last:pb-0 md:last:pr-0"
               >
@@ -102,6 +106,7 @@ export default function WhyChooseUs() {
                   {s.label}
                 </p>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -112,8 +117,9 @@ export default function WhyChooseUs() {
       {/* Feature blocks */}
       <div className="section-pad">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal variant="up">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="font-script text-3xl text-moffat-red leading-none">
+            <p className="font-script text-3xl text-moffat-red leading-none animate-script-pop">
               Why choose us
             </p>
             <h2 className="font-display text-4xl sm:text-5xl text-moffat-navy mt-3 uppercase leading-[0.95]">
@@ -126,6 +132,8 @@ export default function WhyChooseUs() {
               the same honest service.
             </p>
           </div>
+          </Reveal>
+
 
           <div className="grid md:grid-cols-3 gap-5 md:gap-6">
             {FEATURES.map(({ icon: Icon, title, body, accent }, i) => (
@@ -137,8 +145,8 @@ export default function WhyChooseUs() {
                 <p className="font-display text-7xl text-moffat-cream group-hover:text-moffat-red/20 transition-colors leading-none absolute top-4 right-5">
                   {accent}
                 </p>
-                <div className="relative h-12 w-12 rounded-sm bg-moffat-red text-white flex items-center justify-center">
-                  <Icon size={22} strokeWidth={2.2} />
+                <div className="relative h-12 w-12 rounded-sm bg-moffat-red text-white flex items-center justify-center group-hover:bg-moffat-navy transition-colors duration-300">
+                  <Icon size={22} strokeWidth={2.2} className="wiggle-hover" />
                 </div>
                 <h3 className="relative mt-5 font-display text-2xl text-moffat-navy uppercase leading-tight">
                   {title}
@@ -152,20 +160,33 @@ export default function WhyChooseUs() {
           </div>
 
           {/* Bottom pill bar */}
+          <Reveal variant="up" delay={200}>
           <div className="mt-10 flex flex-wrap justify-center gap-2">
-            {PILLS.map((p) => (
+            {PILLS.map((p, i) => (
               <span
                 key={p}
-                className="inline-flex items-center gap-1.5 bg-white border border-moffat-line rounded-full px-3.5 py-1.5 text-[12px] font-bold text-moffat-navy"
+                className="group inline-flex items-center gap-1.5 bg-white border border-moffat-line hover:border-moffat-red rounded-full px-3.5 py-1.5 text-[12px] font-bold text-moffat-navy transition-all hover:-translate-y-0.5 hover:shadow-md"
+                style={{ animationDelay: `${i * 0.05}s` }}
               >
-                <Sparkles size={11} strokeWidth={3} className="text-moffat-red" />
+                <Sparkles size={11} strokeWidth={3} className="text-moffat-red wiggle-hover" />
                 {p}
               </span>
             ))}
           </div>
+          </Reveal>
 
           {/* CTA band */}
-          <div className="mt-12 bg-moffat-navy rounded-sm p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 border-l-4 border-moffat-red">
+          <Reveal variant="up" delay={100}>
+          <div className="mt-12 bg-moffat-navy rounded-sm p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 border-l-4 border-moffat-red relative overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-[0.05] animate-dots-pan pointer-events-none"
+              style={{
+                backgroundImage:
+                  "linear-gradient(135deg, #ffffff 1px, transparent 1px), linear-gradient(45deg, #ffffff 1px, transparent 1px)",
+                backgroundSize: "30px 30px",
+              }}
+            />
             <div>
               <p className="font-display text-2xl md:text-3xl text-white uppercase leading-tight">
                 Ready for your <span className="text-moffat-red">free quote?</span>
@@ -175,14 +196,14 @@ export default function WhyChooseUs() {
                 WhatsApp anytime.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto md:flex-shrink-0">
+            <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto md:flex-shrink-0 relative">
               <a
                 data-testid="why-quote-cta"
                 href="#quote"
-                className="inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-sm md:text-base px-6 h-14 rounded-sm transition-all hover:-translate-y-0.5 whitespace-nowrap"
+                className="group btn-sheen inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-sm md:text-base px-6 h-14 rounded-sm transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-moffat-red/30 whitespace-nowrap"
               >
                 GET FREE QUOTE
-                <ArrowRight size={16} strokeWidth={2.5} />
+                <ArrowRight size={16} strokeWidth={2.5} className="transition-transform group-hover:translate-x-1" />
               </a>
               <a
                 data-testid="why-call-cta"
@@ -193,6 +214,7 @@ export default function WhyChooseUs() {
               </a>
             </div>
           </div>
+          </Reveal>
         </div>
       </div>
     </section>

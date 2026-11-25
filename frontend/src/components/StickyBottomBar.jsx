@@ -6,7 +6,7 @@ export default function StickyBottomBar() {
   return (
     <div
       data-testid="sticky-bottom-bar"
-      className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white border-t border-gray-200 shadow-[0_-6px_24px_rgba(15,38,92,0.08)] safe-bottom"
+      className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white border-t border-gray-200 shadow-[0_-6px_24px_rgba(15,38,92,0.08)] safe-bottom animate-slide-up-bar"
     >
       <div className="grid grid-cols-3 items-stretch">
         <a

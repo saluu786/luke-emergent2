@@ -288,6 +288,193 @@ body {
     background-size: 100% 2px;
 }
 
+/* Staggered entrance helpers */
+@keyframes fade-up-stagger {
+    0%   { opacity: 0; transform: translateY(24px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.enter-item {
+    opacity: 0;
+    animation: fade-up-stagger 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Banner cinematic zoom on load */
+@keyframes hero-zoom {
+    0%   { transform: scale(1.06); opacity: 0.85; }
+    100% { transform: scale(1);    opacity: 1; }
+}
+.animate-hero-zoom { animation: hero-zoom 1.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Continuous gentle bob for the circular logo badge */
+@keyframes bob-soft {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50%      { transform: translateY(-10px) rotate(1.5deg); }
+}
+.animate-bob { animation: bob-soft 5s ease-in-out infinite; }
+
+/* Red diagonal accents slow drift in hero */
+@keyframes stripe-drift {
+    0%, 100% { transform: translateX(0) rotate(10deg); }
+    50%      { transform: translateX(-14px) rotate(10deg); }
+}
+.animate-stripe-drift { animation: stripe-drift 9s ease-in-out infinite; transform-origin: top right; }
+
+/* Gradient wash sweeping the quote band */
+@keyframes bg-pan {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.animate-bg-pan {
+    background-size: 220% 220% !important;
+    animation: bg-pan 14s ease-in-out infinite;
+}
+
+/* Icon wiggle for trust pills & feature icons */
+@keyframes icon-wiggle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25%      { transform: rotate(-9deg) scale(1.08); }
+    75%      { transform: rotate(9deg)  scale(1.08); }
+}
+.group:hover .wiggle-hover { animation: icon-wiggle 0.5s ease-in-out; }
+
+/* Card lift + shadow bloom */
+.card-lift {
+    transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), box-shadow 0.45s cubic-bezier(0.22,1,0.36,1);
+}
+.card-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 48px -12px rgba(13, 31, 78, 0.22);
+}
+
+/* Town-chip hover */
+.town-chip {
+    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), background-color 0.3s, border-color 0.3s;
+}
+.town-chip:hover { transform: translateY(-4px) scale(1.02); }
+
+/* QR code slow float */
+@keyframes qr-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+.animate-qr-float { animation: qr-float 4.5s ease-in-out infinite; }
+
+/* Form input focus pop */
+@keyframes focus-pop {
+    0%   { box-shadow: 0 0 0 0 rgba(13, 31, 78, 0.25); }
+    100% { box-shadow: 0 0 0 5px rgba(13, 31, 78, 0); }
+}
+.input-focus-pop:focus { animation: focus-pop 0.5s ease-out; }
+
+/* Submit button sheen sweep on hover */
+.btn-sheen { position: relative; overflow: hidden; }
+.btn-sheen::before {
+    content: "";
+    position: absolute; top: 0; left: -80%;
+    width: 60%; height: 100%;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s cubic-bezier(0.22,1,0.36,1);
+    pointer-events: none;
+}
+.btn-sheen:hover::before { left: 130%; }
+
+/* Section heading red script word draw-in */
+@keyframes script-pop {
+    0%   { opacity: 0; transform: scale(0.7) rotate(-4deg); }
+    60%  { opacity: 1; transform: scale(1.08) rotate(1deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+.animate-script-pop { animation: script-pop 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* Letter-by-letter reveal for display headings (uses inline animation-delay per word) */
+@keyframes word-rise {
+    0%   { opacity: 0; transform: translateY(60%) rotate(2deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(0); }
+}
+.word-reveal {
+    display: inline-block;
+    opacity: 0;
+    animation: word-rise 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+/* Ambient background dot grid slow pan on navy sections */
+@keyframes dots-pan {
+    0%   { background-position: 0 0, 0 0; }
+    100% { background-position: 88px 88px, 128px 128px; }
+}
+.animate-dots-pan { animation: dots-pan 40s linear infinite; }
+
+/* Floating WhatsApp fab pulse (stronger, layered ring) */
+@keyframes fab-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5), 0 0 0 0 rgba(37, 211, 102, 0.3); }
+    50%  { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 0 0 26px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.animate-fab-pulse { animation: fab-pulse 2.2s cubic-bezier(0.66,0,0,1) infinite; }
+
+/* Sticky bar slide-up entrance on mobile */
+@keyframes slide-up-bar {
+    0%   { transform: translateY(100%); }
+    100% { transform: translateY(0); }
+}
+.animate-slide-up-bar { animation: slide-up-bar 0.5s 0.4s cubic-bezier(0.22,1,0.36,1) backwards; }
+
+/* Word-by-word rise for hero display heading */
+@keyframes word-rise {
+    0%   { opacity: 0; transform: translateY(0.5em) rotate(2deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(0); }
+}
+.word-reveal {
+    display: inline-block;
+    opacity: 0;
+    animation: word-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Gentle pulsing ring for the floating WhatsApp FAB */
+@keyframes fab-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70%  { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.animate-fab-pulse { animation: fab-pulse 2.6s ease-out infinite; }
+
+/* Gold star pulse (subtle, used on the big testimonial stars) */
+@keyframes star-pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.14); }
+}
+.animate-star-pulse { animation: star-pulse 1.8s ease-in-out infinite; }
+
+/* Icon wiggle for trust pills & feature icons */
+@keyframes icon-wiggle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25%      { transform: rotate(-9deg) scale(1.08); }
+    75%      { transform: rotate(9deg)  scale(1.08); }
+}
+.group:hover .wiggle-hover { animation: icon-wiggle 0.5s ease-in-out; }
+
+/* Town chip hover lift */
+.town-chip {
+    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), background-color 0.3s, border-color 0.3s;
+}
+.town-chip:hover { transform: translateY(-4px); }
+
+/* Slow ambient pan for dotted navy backgrounds */
+@keyframes dots-pan {
+    0%   { background-position: 0 0, 0 0; }
+    100% { background-position: 88px 88px, 128px 128px; }
+}
+.animate-dots-pan { animation: dots-pan 45s linear infinite; }
+
+/* QR code float */
+@keyframes qr-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+.animate-qr-float { animation: qr-float 4.5s ease-in-out infinite; }
+
 /* Reduce-motion respect */
 @media (prefers-reduced-motion: reduce) {
     .animate-marquee,
@@ -295,7 +482,19 @@ body {
     .animate-float-bob,
     .animate-slow-spin,
     .animate-twinkle,
+    .animate-bob,
+    .animate-stripe-drift,
+    .animate-bg-pan,
+    .animate-qr-float,
+    .animate-dots-pan,
+    .animate-fab-pulse,
+    .animate-hero-zoom,
+    .animate-script-pop,
+    .word-reveal,
+    .enter-item,
+    .animate-slide-up-bar,
     .shimmer-wrap::after {
         animation: none !important;
     }
+    .enter-item, .word-reveal { opacity: 1 !important; transform: none !important; }
 }

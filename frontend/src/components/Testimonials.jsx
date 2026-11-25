@@ -1,5 +1,6 @@
 import React from "react";
 import { Quote, Star } from "lucide-react";
+import Reveal from "./Reveal";
 
 const TESTIMONIALS = [
   {
@@ -90,7 +91,7 @@ const TESTIMONIALS = [
 
 function ReviewCard({ t }) {
   return (
-    <figure className="shrink-0 w-[300px] sm:w-[340px] md:w-[380px] bg-white border border-moffat-line rounded-sm p-6 md:p-7 mx-3 shadow-sm">
+    <figure className="shrink-0 w-[300px] sm:w-[340px] md:w-[380px] bg-white border border-moffat-line rounded-sm p-6 md:p-7 mx-3 shadow-sm card-lift hover:border-moffat-red/40">
       <Quote
         size={36}
         className="text-moffat-red/15 absolute"
@@ -136,7 +137,7 @@ export default function Testimonials() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
-          <p className="font-script text-3xl text-moffat-red leading-none">
+          <p className="font-script text-3xl text-moffat-red leading-none animate-script-pop">
             What customers say
           </p>
           <h2 className="font-display text-4xl sm:text-5xl text-moffat-navy mt-3 uppercase">
@@ -144,7 +145,7 @@ export default function Testimonials() {
           </h2>
           <div className="mt-6 flex items-center justify-center gap-1.5 text-yellow-500">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} size={44} fill="currentColor" strokeWidth={0} className="drop-shadow-sm" />
+              <Star key={i} size={44} fill="currentColor" strokeWidth={0} className="drop-shadow-sm animate-star-pulse" style={{ animationDelay: `${i * 0.18}s` }} />
             ))}
           </div>
         </div>

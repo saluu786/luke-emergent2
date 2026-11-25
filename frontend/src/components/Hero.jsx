@@ -23,12 +23,12 @@ export default function Hero() {
       {/* ===== New branded banner (full bleed) ===== */}
       <div
         data-testid="hero-banner"
-        className="relative w-full overflow-hidden animate-float-up bg-moffat-charcoal"
+        className="relative w-full overflow-hidden bg-moffat-charcoal"
       >
         <img
           src={SITE.heroBannerUrl}
           alt="Quality flooring expertly fitted — Carpet & Lino fitted by A.Moffat"
-          className="block w-full h-auto"
+          className="block w-full h-auto animate-hero-zoom"
           fetchPriority="high"
         />
       </div>
@@ -40,7 +40,8 @@ export default function Hero() {
             <a
               data-testid="hero-quote-cta"
               href="#quote"
-              className="group inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-sm md:text-base px-6 h-14 rounded-sm shadow-lg shadow-moffat-red/25 transition-all hover:-translate-y-0.5 whitespace-nowrap"
+              className="group btn-sheen enter-item inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold text-sm md:text-base px-6 h-14 rounded-sm shadow-lg shadow-moffat-red/25 transition-all hover:-translate-y-0.5 hover:shadow-moffat-red/40 whitespace-nowrap"
+              style={{ animationDelay: "0.4s" }}
             >
               GET MY FREE QUOTE
               <ArrowRight
@@ -77,19 +78,20 @@ export default function Hero() {
         {/* Decorative diagonal accents */}
         <div
           aria-hidden="true"
-          className="absolute top-0 right-0 w-40 md:w-60 h-full bg-moffat-red rotate-[10deg] origin-top-right translate-x-1/4 opacity-95"
+          className="absolute top-0 right-0 w-40 md:w-60 h-full bg-moffat-red origin-top-right translate-x-1/4 opacity-95 animate-stripe-drift"
         />
         <div
           aria-hidden="true"
-          className="absolute top-0 right-20 md:right-40 w-6 md:w-10 h-full bg-moffat-navy rotate-[10deg] origin-top-right translate-x-1/4"
+          className="absolute top-0 right-20 md:right-40 w-6 md:w-10 h-full bg-moffat-navy origin-top-right translate-x-1/4 animate-stripe-drift"
+          style={{ animationDelay: "1.2s" }}
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left text */}
-            <div className="lg:col-span-7 animate-float-up">
-              <div className="inline-flex items-center gap-2 bg-moffat-navy text-white rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] mb-6">
-                <span className="h-2 w-2 rounded-full bg-moffat-red" />
+            <div className="lg:col-span-7">
+              <div className="enter-item inline-flex items-center gap-2 bg-moffat-navy text-white rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] mb-6" style={{ animationDelay: "0.15s" }}>
+                <span className="h-2 w-2 rounded-full bg-moffat-red animate-fab-pulse" />
                 Carpet & Lino Fitted by A.Moffat
               </div>
 
@@ -97,20 +99,20 @@ export default function Hero() {
                 data-testid="hero-headline"
                 className="font-display text-[40px] xs:text-5xl sm:text-6xl lg:text-[88px] text-moffat-charcoal uppercase"
               >
-                Quality
+                <span className="word-reveal" style={{ animationDelay: "0.25s" }}>Quality</span>
                 <br />
-                Flooring{" "}
-                <span className="font-script text-moffat-red lowercase normal-case tracking-normal text-[58px] sm:text-7xl lg:text-[110px] leading-none align-middle">
+                <span className="word-reveal" style={{ animationDelay: "0.4s" }}>Flooring</span>{" "}
+                <span className="word-reveal font-script text-moffat-red lowercase normal-case tracking-normal text-[58px] sm:text-7xl lg:text-[110px] leading-none align-middle" style={{ animationDelay: "0.55s" }}>
                   fitted to
                 </span>{" "}
-                <span className="relative inline-block">
+                <span className="word-reveal relative" style={{ animationDelay: "0.7s" }}>
                   <span className="brush-underline text-moffat-navy">
                     PERFECTION.
                   </span>
                 </span>
               </h1>
 
-              <p className="mt-7 text-base md:text-lg text-moffat-muted max-w-xl leading-relaxed">
+              <p className="enter-item mt-7 text-base md:text-lg text-moffat-muted max-w-xl leading-relaxed" style={{ animationDelay: "0.85s" }}>
                 Carpets, Lino, Vinyl, LVT, stair runners and full subfloor
                 preparation — supplied and expertly fitted by a trusted local
                 specialist with over{" "}
@@ -120,15 +122,16 @@ export default function Hero() {
 
               {/* Trust pills */}
               <div className="mt-6 flex flex-wrap gap-2">
-                {TRUST_BADGES.map((b) => (
+                {TRUST_BADGES.map((b, i) => (
                   <span
                     key={b}
-                    className="inline-flex items-center gap-1.5 bg-white border border-moffat-line rounded-full px-3 py-1.5 text-xs font-bold text-moffat-navy"
+                    className="enter-item group inline-flex items-center gap-1.5 bg-white border border-moffat-line hover:border-moffat-red rounded-full px-3 py-1.5 text-xs font-bold text-moffat-navy transition-all hover:-translate-y-0.5 hover:shadow-md"
+                    style={{ animationDelay: `${1 + i * 0.12}s` }}
                   >
                     <ShieldCheck
                       size={12}
                       strokeWidth={3}
-                      className="text-moffat-red"
+                      className="text-moffat-red wiggle-hover"
                     />
                     {b}
                   </span>
@@ -165,18 +168,18 @@ export default function Hero() {
 
             {/* Right visual stack */}
             <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/5] w-full max-w-md mx-auto lg:max-w-none">
-                <div className="absolute inset-0 rounded-md overflow-hidden border-4 border-white shadow-2xl bg-moffat-navy">
+              <div className="relative aspect-[4/5] w-full max-w-md mx-auto lg:max-w-none animate-float-up" style={{ animationDelay: "0.25s" }}>
+                <div className="absolute inset-0 rounded-md overflow-hidden border-4 border-white shadow-2xl bg-moffat-navy group">
                   <img
                     src="https://images.unsplash.com/photo-1769736436809-eab3de70b175?auto=format&fit=crop&w=1400&q=80"
                     alt="Beautiful fitted herringbone LVT flooring"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-moffat-navyDeep/70 via-transparent to-transparent" />
                 </div>
 
                 {/* Logo badge */}
-                <div className="absolute -top-5 -left-5 md:-left-8 h-24 w-24 md:h-32 md:w-32 rounded-full bg-white shadow-xl p-1.5 border-4 border-moffat-cream z-10">
+                <div className="absolute -top-5 -left-5 md:-left-8 h-24 w-24 md:h-32 md:w-32 rounded-full bg-white shadow-xl p-1.5 border-4 border-moffat-cream z-10 animate-bob">
                   <img
                     src={SITE.logoUrl}
                     alt="Logo"
@@ -185,7 +188,7 @@ export default function Hero() {
                 </div>
 
                 {/* Floating stat card */}
-                <div className="absolute -bottom-6 -right-3 md:-right-6 bg-white rounded-sm shadow-2xl p-4 md:p-5 border-l-4 border-moffat-red z-10">
+                <div className="absolute -bottom-6 -right-3 md:-right-6 bg-white rounded-sm shadow-2xl p-4 md:p-5 border-l-4 border-moffat-red z-10 enter-item" style={{ animationDelay: "0.8s" }}>
                   <p className="font-display text-3xl md:text-4xl text-moffat-navy">
                     20<span className="text-moffat-red">+</span>
                   </p>
@@ -204,7 +207,7 @@ export default function Hero() {
                 </div>
 
                 {/* Small thumbnail of brand poster */}
-                <div className="hidden md:block absolute -top-4 -right-4 w-32 h-32 lg:w-36 lg:h-36 rounded-sm overflow-hidden border-4 border-white shadow-xl bg-moffat-navy z-10">
+                <div className="hidden md:block absolute -top-4 -right-4 w-32 h-32 lg:w-36 lg:h-36 rounded-sm overflow-hidden border-4 border-white shadow-xl bg-moffat-navy z-10 animate-float-bob">
                   <img
                     src={BRAND_POSTERS.quote}
                     alt="Free measure & quotation"

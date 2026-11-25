@@ -13,7 +13,7 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="hidden md:inline-flex fixed bottom-6 right-[210px] z-40 items-center justify-center hover:-translate-y-1 transition-transform"
+      className="hidden md:inline-flex fixed bottom-6 right-[210px] z-40 items-center justify-center hover:-translate-y-1 hover:scale-[1.05] transition-all duration-300 animate-fab-pulse rounded-full"
     >
       <img
         src={SITE.whatsappButtonImg}

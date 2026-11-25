@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { SITE, SERVICES, CLIENTS } from "../site.config";
 import WhatsAppButton from "./WhatsAppButton";
+import Reveal from "./Reveal";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -105,8 +106,9 @@ export default function QuoteForm() {
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
+        <Reveal variant="up">
         <div className="text-center max-w-2xl mx-auto mb-8 md:mb-10">
-          <p className="font-script text-3xl text-moffat-red leading-none">
+          <p className="font-script text-3xl text-moffat-red leading-none animate-script-pop">
             Get in touch
           </p>
           <h2 className="font-display text-4xl sm:text-5xl text-moffat-navy mt-3 uppercase leading-[0.95]">
@@ -119,10 +121,12 @@ export default function QuoteForm() {
             WhatsApp for the fastest reply.
           </p>
         </div>
+        </Reveal>
 
         {/* Form */}
+        <Reveal variant="up" delay={120}>
         <div>
-          <div className="bg-white border border-moffat-line rounded-sm p-5 sm:p-7 md:p-8 shadow-sm">
+          <div className="bg-white border border-moffat-line rounded-sm p-5 sm:p-7 md:p-8 shadow-sm hover:shadow-lg transition-shadow duration-500">
             {success ? (
               <div data-testid="quote-success" className="text-center py-10 px-4 animate-float-up">
                 <div className="mx-auto h-16 w-16 rounded-sm bg-moffat-whatsapp/15 text-moffat-whatsapp flex items-center justify-center">
@@ -239,7 +243,7 @@ export default function QuoteForm() {
                     data-testid="quote-submit"
                     type="submit"
                     disabled={submitting}
-                    className="w-full inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep disabled:opacity-70 disabled:cursor-not-allowed text-white font-bold text-base px-6 py-4 rounded-sm shadow-md transition-all hover:-translate-y-0.5"
+                    className="w-full btn-sheen inline-flex items-center justify-center gap-2 bg-moffat-red hover:bg-moffat-redDeep disabled:opacity-70 disabled:cursor-not-allowed text-white font-bold text-base px-6 py-4 rounded-sm shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-moffat-red/30"
                   >
                     {submitting ? (
                       <>
@@ -267,10 +271,12 @@ export default function QuoteForm() {
               )}
             </div>
         </div>
+        </Reveal>
 
         {/* Contact options under the form */}
         <div className="mt-10 space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
+            <Reveal variant="up" delay={80}>
             <a
               data-testid="contact-whatsapp"
               href={SITE.whatsappUrl}
@@ -285,7 +291,9 @@ export default function QuoteForm() {
                 className="h-11 w-auto rounded-full"
               />
             </a>
+            </Reveal>
 
+            <Reveal variant="up" delay={160} className="h-full">
             <a
               data-testid="contact-call"
               href={`tel:${SITE.phoneTel}`}
@@ -304,7 +312,9 @@ export default function QuoteForm() {
                 →
               </span>
             </a>
+            </Reveal>
 
+            <Reveal variant="up" delay={240} className="h-full">
             <a
               data-testid="contact-email"
               href={`mailto:${SITE.email}`}
@@ -323,6 +333,7 @@ export default function QuoteForm() {
                 →
               </span>
             </a>
+            </Reveal>
           </div>
 
           <div className="flex items-center justify-center gap-3 text-sm text-moffat-muted">
@@ -337,7 +348,7 @@ export default function QuoteForm() {
             <img
               src={SITE.qrUrl}
               alt="WhatsApp QR code"
-              className="h-24 w-24 rounded-sm bg-white p-1 flex-shrink-0"
+              className="h-24 w-24 rounded-sm bg-white p-1 flex-shrink-0 animate-qr-float"
             />
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-moffat-red">
@@ -358,7 +369,7 @@ export default function QuoteForm() {
 }
 
 const inputCls =
-  "block w-full rounded-sm border border-moffat-line bg-white px-3.5 py-3 text-base text-moffat-text placeholder-moffat-muted/60 shadow-sm focus:border-moffat-navy focus:ring-2 focus:ring-moffat-navy/15 focus:outline-none transition-colors";
+  "block w-full rounded-sm border border-moffat-line bg-white px-3.5 py-3 text-base text-moffat-text placeholder-moffat-muted/60 shadow-sm focus:border-moffat-navy focus:ring-2 focus:ring-moffat-navy/15 focus:outline-none transition-colors input-focus-pop";
 
 function Field({ label, children }) {
   return (

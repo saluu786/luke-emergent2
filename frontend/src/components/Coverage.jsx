@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { MapPin, Phone } from "lucide-react";
 import { TOWNS, SITE } from "../site.config";
+import Reveal from "./Reveal";
 
 const DURHAM_LAT = 54.7753;
 const DURHAM_LON = -1.5849;
@@ -96,7 +97,8 @@ export default function Coverage() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
-            <p className="font-script text-3xl text-moffat-red leading-none">
+            <Reveal variant="left">
+            <p className="font-script text-3xl text-moffat-red leading-none animate-script-pop">
               Areas we cover
             </p>
             <h2 className="font-display text-4xl sm:text-5xl mt-3 uppercase leading-[0.95]">
@@ -115,11 +117,12 @@ export default function Coverage() {
             <a
               data-testid="coverage-cta"
               href={`tel:${SITE.phoneTel}`}
-              className="mt-7 inline-flex items-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold px-6 py-3.5 rounded-sm transition-all hover:-translate-y-0.5"
+              className="mt-7 btn-sheen inline-flex items-center gap-2 bg-moffat-red hover:bg-moffat-redDeep text-white font-bold px-6 py-3.5 rounded-sm transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-moffat-red/30"
             >
               <Phone size={16} strokeWidth={2.8} />
               CALL US TODAY
             </a>
+            </Reveal>
           </div>
 
           <div className="lg:col-span-7 space-y-5">
@@ -157,23 +160,26 @@ export default function Coverage() {
 
             {/* Towns grid */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-              {TOWNS.map((t) => (
+              {TOWNS.map((t, i) => (
+                <Reveal key={t} variant="up" delay={i * 45}>
                 <div
-                  key={t}
                   data-testid={`coverage-town-${t.toLowerCase().replace(/[^a-z]+/g, "-")}`}
-                  className="group flex items-center gap-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-moffat-red rounded-sm px-3.5 py-3 transition-all"
+                  className="town-chip group flex items-center gap-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-moffat-red rounded-sm px-3.5 py-3 cursor-default"
                 >
                   <MapPin
                     size={14}
-                    className="text-moffat-red flex-shrink-0"
+                    className="text-moffat-red flex-shrink-0 transition-transform duration-300 group-hover:scale-125"
                     strokeWidth={2.8}
                   />
                   <span className="text-sm font-semibold">{t}</span>
                 </div>
+                </Reveal>
               ))}
-              <div className="flex items-center gap-2 bg-moffat-red text-white font-display rounded-sm px-3.5 py-3 text-sm">
+              <Reveal variant="up" delay={TOWNS.length * 45}>
+              <div className="flex items-center gap-2 bg-moffat-red text-white font-display rounded-sm px-3.5 py-3 text-sm hover:bg-moffat-redDeep transition-colors cursor-default">
                 + MANY MORE
               </div>
+              </Reveal>
             </div>
           </div>
         </div>
