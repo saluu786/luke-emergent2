@@ -45,10 +45,10 @@ export default function Reveal({
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setVisible(true);
+            setVisible((prev) => (prev ? prev : true));
             if (once) io.unobserve(entry.target);
           } else if (!once) {
-            setVisible(false);
+            setVisible((prev) => (prev ? false : prev));
           }
         });
       },

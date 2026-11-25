@@ -1,0 +1,31 @@
+{
+  "summary": "Re-verified backend regressions and heavy frontend animation round. Backend 11/11 pytest (health + /api/quote CRUD + /api/quotes list, _id excluded, 422 validation). Frontend loads clean on 1440px and 390px. Hero word-reveal (QUALITY / FLOORING / fitted to / PERFECTION) renders, 14 service cards present (28 matches = including hover duplicates), 4 CountUp stat items present, 140 star SVGs found (pulse animation present), floating-whatsapp visible desktop/hidden mobile, sticky-bar hidden desktop/visible mobile, 7 wa.me/447956115049 links, 8 tel:+447956115049 links, GET MY FREE QUOTE smooth-scrolls to #quote (hash set, element in view), reduced-motion emulation keeps opacity:1 (Reveal/CountUp respect the media query). Desktop horizontal overflow 0px.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Root/Hero marquee", "issue": "Mobile 390px viewport has 16px horizontal overflow (document.scrollWidth - clientWidth = 16). Caused by the infinite trust-marquee spans (font-display text-sm inline-flex gap-6) and the animated red diagonal stripes bleeding past viewport. Parent needs overflow-x:hidden clip.", "selector": "span.font-display.inline-flex / hero diagonal stripes container", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Scroll + CTA click sequence", "issue": "Intermittent React warning observed ONCE during combined CTA click + heavy scroll + reduced-motion reload: 'Maximum update depth exceeded... repeatedly calls setState inside componentWillUpdate or componentDidUpdate'. Could NOT reproduce in two subsequent isolated runs. Suspected source: a Reveal/CountUp or Testimonials carousel setState that may toggle during layout reflow after smooth-scroll. Please audit any component that calls setState inside useEffect without proper guards (Testimonials auto-rotate interval? Reveal with once=false? mobile sticky bar scroll listener?).", "affected_selectors": ["Reveal", "CountUp", "Testimonials", "StickyBottomBar"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_quote_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix 16px mobile horizontal overflow (wrap hero diagonal stripes + trust marquee in overflow-x:hidden container or clip).",
+    "Investigate intermittent 'Maximum update depth exceeded' — audit setState-in-effect patterns in Testimonials carousel, StickyBottomBar scroll handler, and any Reveal usage with once={false}."
+  ],
+  "critical_code_review_comments": [
+    "CountUp.jsx useEffect deps include 'started' which is set inside the same effect — safe only because of the early-return guard, but prefer moving animation start out of deps.",
+    "Reveal.jsx: when once=false, setVisible(false) runs on every intersection exit which can feedback loop if the element's own transition changes its bounding box. Consider gating with requestAnimationFrame or comparing prev state.",
+    "Mobile overflow should always be checked with a wrapping overflow-x:clip on <body> or main container to defensively prevent marquee bleed."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "90%"},
+  "test_credentials": "N/A - public site",
+  "seed_data_creation": "TEST_* quote records created via /api/quote during pytest (persisted intentionally - no DELETE endpoint; prefixed TEST_ for identification).",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests in /app/backend/tests/test_quote_api.py are green and cover health + quote CRUD. Frontend: all animations fire, buttons work, links correct. Two remaining issues: (1) 16px horizontal overflow at 390px from hero stripes/marquee, (2) one-time React 'Maximum update depth' warning during combined CTA-click + scroll + reduced-motion reload — could not reliably reproduce.",
+  "rca of the issue": "Mobile overflow RCA: The hero's animated red diagonal stripes and the trust marquee use absolute/translated spans wider than the viewport without an ancestor overflow-x:hidden boundary at the 390px breakpoint, so document width extends 16px beyond clientWidth. Fix: add overflow-x:clip (or overflow:hidden) on the hero section wrapper and marquee container."
+}

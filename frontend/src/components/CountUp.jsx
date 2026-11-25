@@ -24,18 +24,21 @@ export default function CountUp({
 
   useEffect(() => {
     const node = ref.current;
-    if (!node || started) return;
+    if (!node) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       setDisplay(value);
+      setStarted(true);
       return;
     }
+    let cancelled = false;
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && !started) {
+          if (entry.isIntersecting && !cancelled) {
+            cancelled = true;
             setStarted(true);
-            io.unobserve(entry.target);
+            io.disconnect();
             const start = performance.now();
             const tick = (t) => {
               const progress = Math.min(1, (t - start) / duration);
@@ -56,8 +59,12 @@ export default function CountUp({
       { threshold: 0.4 },
     );
     io.observe(node);
-    return () => io.disconnect();
-  }, [duration, prefix, suffix, targetNum, value, started]);
+    return () => {
+      cancelled = true;
+      io.disconnect();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <span ref={ref} className={className} {...rest}>

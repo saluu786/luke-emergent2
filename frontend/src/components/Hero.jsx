@@ -15,7 +15,7 @@ export default function Hero() {
     <section
       id="top"
       data-testid="hero-section"
-      className="relative bg-moffat-cream overflow-hidden"
+      className="relative bg-moffat-cream overflow-x-clip"
     >
       {/* Top decorative red bar */}
       <div className="h-1.5 bg-moffat-red" />

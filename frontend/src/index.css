@@ -23,6 +23,12 @@ body,
     height: 100%;
 }
 
+/* Prevent any decorative overflow (diagonal stripes, marquees) from
+   creating horizontal scroll on any viewport */
+html, body {
+    overflow-x: clip;
+}
+
 body {
     margin: 0;
     background-color: var(--moffat-paper);
