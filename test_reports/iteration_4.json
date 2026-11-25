@@ -1,0 +1,28 @@
+{
+  "summary": "Iteration 4 — SEO + animations + redesign verification for Carpet & Lino Fitted by A.Moffat. Backend 11/11 pytest PASS (health, root, quote CRUD, validation 422s, list sorting, no _id leak). Frontend ALL SEO + UI checks PASS. /index.html contains canonical=https://floorsbyamoffat.co.uk/, og:type=website, og:title, og:url, og:image (1200x630), og:locale=en_GB, twitter:card=summary_large_image, apple-touch-icon, 3 JSON-LD blocks parsed OK — LocalBusiness (name='Carpet & Lino Fitted by A.Moffat', telephone='+447956115049', areaServed=15 cities, hasOfferCatalog=14 offers, sameAs=[facebook, google]), BreadcrumbList (6 items), WebSite. <noscript> contains <h1>, 'Carpet' text, phone '07956 115049', and 'Durham'. /robots.txt Content-Type=text/plain, contains 'User-agent: *', 'Disallow: /api/', explicit AI crawler group (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot, Applebot-Extended, meta-externalagent, facebookexternalhit, Twitterbot, Amazonbot, CCBot), Sitemap URL = https://floorsbyamoffat.co.uk/sitemap.xml. /sitemap.xml Content-Type=application/xml, valid XML, 6 <url> entries all pointing to floorsbyamoffat.co.uk. /llms.txt reachable with services, areas, contact. UI: 14 service cards render ([data-testid=service-card-*]), service dropdown has 14 services + 'Other / Not sure' + placeholder (16 options total), property dropdown has 10 client types + 'Other' + placeholder (12 options total), testimonials renders 24 elements (12 unique duplicated for infinite marquee), Leaflet map loads 12 tiles + 1 Durham marker, hero CTAs visible (GET MY FREE QUOTE red, Chat on WhatsApp green pill, CALL US TODAY navy) and all three stack same width on mobile 390px, LUKO AI footer credit → https://www.lukoai.co.uk/ opens in new tab with text 'Designed & Developed by LUKO AI · Everything Digital. Powered by AI.', all footer deep links verified (Facebook share URL, Google share URL, Checkatrade homepage placeholder, Trustpilot homepage placeholder, tel:+447956115049, https://wa.me/447956115049, mailto:adammoffat1605@icloud.com, website https://floorsbyamoffat.co.uk/). Mobile 390px: sticky bottom bar visible, 0px horizontal overflow, hamburger present. 0 console errors, 0 page errors. Site is launch-ready.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_quote_api.py",
+    "/app/test_reports/pytest/quote_api.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "RESOLVED since iter 3: logger is now declared at top of server.py (line 24) above routes — previous NameError risk in submit_quote's except block is fixed.",
+    "server.py: @app.on_event('shutdown') is deprecated in FastAPI — prefer lifespan context manager (low priority, cosmetic warning only).",
+    "server.py: POST /api/quote is public with no rate limit / captcha / honeypot — production spam risk. Consider slowapi per-IP limit or honeypot field before launch.",
+    "QuoteForm: both HTML5 `required` and a JS toast guard exist for name/phone. HTML5 fires first so the toast branch is effectively dead code (not a bug, just redundancy)."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "100% (11/11)", "frontend": "100% (all review checkpoints pass)" },
+  "test_credentials": "None — public marketing site",
+  "seed_data_creation": "Pytest run inserted ~6 TEST_-prefixed documents into mongo quote_requests (TEST_John Smith, TEST_Jane Doe, TEST_NullOpts, TEST_ListCheck, TEST_SortA, TEST_SortB). All safe to purge.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Preview URL = https://flooring-mobile.preview.emergentagent.com (REACT_APP_BACKEND_URL in /app/frontend/.env). Production canonical/absolute URLs intentionally point to https://floorsbyamoffat.co.uk/. All SEO static files served correctly: /robots.txt (text/plain, AI crawlers listed), /sitemap.xml (application/xml, 6 urls), /llms.txt. index.html ships 3 JSON-LD blocks + noscript H1 + all OG/Twitter meta. Pytest at /app/backend/tests/test_quote_api.py — 11 tests, 2.48s runtime. Useful selectors: [data-testid=service-card-{key}] (14 unique), [data-testid=quote-input-service|property|name|phone|email|postcode|message], [data-testid=quote-submit], [data-testid=testimonial-0..11] duplicated, [data-testid=sticky-bottom-bar] mobile-only, [data-testid=floating-whatsapp] desktop-only. The URL mentioned in the review request (b3b69830-…) does NOT match frontend/.env — use .env as source of truth.",
+  "rca_of_the_issue": "No bugs to RCA."
+}
