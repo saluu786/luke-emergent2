@@ -8,7 +8,7 @@ export default function StickyBottomBar() {
       data-testid="sticky-bottom-bar"
       className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white border-t border-gray-200 shadow-[0_-6px_24px_rgba(15,38,92,0.08)] safe-bottom animate-slide-up-bar"
     >
-      <div className="grid grid-cols-3 items-stretch">
+      <div className="grid grid-cols-2 items-stretch">
         <a
           data-testid="sticky-call-button"
           href={`tel:${SITE.phoneTel}`}
@@ -18,21 +18,6 @@ export default function StickyBottomBar() {
           <span className="text-[11px] font-bold uppercase tracking-wide">
             Call
           </span>
-        </a>
-        <a
-          data-testid="sticky-whatsapp-button"
-          href={SITE.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-          className="flex items-center justify-center px-1 py-1.5"
-        >
-          <img
-            src={SITE.whatsappButtonImg}
-            alt="Chat on WhatsApp"
-            className="max-h-12 w-auto"
-            draggable="false"
-          />
         </a>
         <a
           data-testid="sticky-email-button"
