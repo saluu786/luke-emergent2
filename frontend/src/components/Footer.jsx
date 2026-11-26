@@ -268,7 +268,7 @@ export default function Footer() {
         {/* Designer credit */}
         <div
           data-testid="footer-credit"
-          className="mt-6 pt-5 border-t border-white/5 text-center"
+          className="mt-6 pt-5 border-t border-white/5 text-left"
         >
           <a
             href="https://www.lukoai.co.uk"
